@@ -380,7 +380,7 @@
     const submit = form.querySelector("button[type=submit]");
     const KEY = "orbitparty-wishlist";
     if (cfg.privacy) {
-      $("op-privacy").innerHTML = [["수집 항목", cfg.privacy.items], ["이용 목적", cfg.privacy.purpose], ["보유·이용 기간", cfg.privacy.retention]]
+      $("op-privacy").innerHTML = [["수집 항목", cfg.privacy.items], ["이용 목적", cfg.privacy.purpose], ["보유·이용 기간", cfg.privacy.retention], ["보관 위치", cfg.privacy.storage]].filter(([, v]) => v)
         .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
     }
     const say = (msg, type) => { status.textContent = msg; status.className = "form__status" + (type ? " is-" + type : ""); };
@@ -394,11 +394,24 @@
       if (!consent.checked) { say("개인정보 수집·이용에 동의해 주세요.", "error"); consent.focus(); return; }
       const done = (msg) => { try { localStorage.setItem(KEY, value); } catch (err) {} say(msg, "ok"); form.reset(); };
       if (cfg.endpoint) {
-        const fd = new FormData();
-        fd.append("email", value); fd.append("consent", "yes"); fd.append("game", "orbitparty"); fd.append("lang", "ko");
+        // Google Apps Script 웹 앱: form-urlencoded 본문(사전 요청 없는 단순 요청) → { ok, duplicate?, error? } JSON
+        const body = new URLSearchParams({ email: value, consent: "yes", game: "orbitparty", lang: "ko", company: "" });
         submit.disabled = true; say("등록 중입니다…");
-        fetch(cfg.endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-          .then((r) => { if (!r.ok) throw new Error(r.status); done(`위시리스트에 등록되었습니다! 출시 소식을 ${value} 로 보내 드릴게요.`); })
+        fetch(cfg.endpoint, { method: "POST", body })
+          .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then((res) => {
+            if (res && res.ok) {
+              done(res.duplicate
+                ? `${value} 은(는) 이미 위시리스트에 등록되어 있어요. 출시 소식을 보내 드릴게요.`
+                : `위시리스트에 등록되었습니다! 출시 소식을 ${value} 로 보내 드릴게요.`);
+            } else if (res && res.error === "invalid_email") {
+              say("올바른 이메일 주소를 입력해 주세요.", "error"); email.setAttribute("aria-invalid", "true"); email.focus();
+            } else if (res && res.error === "no_consent") {
+              say("개인정보 수집·이용에 동의해 주세요.", "error"); consent.focus();
+            } else {
+              throw new Error("bad_response");
+            }
+          })
           .catch(() => say("등록에 실패했습니다. 잠시 후 다시 시도해 주세요.", "error"))
           .then(() => { submit.disabled = false; });
       } else {

@@ -7,17 +7,19 @@
  */
 window.ORBIT_PARTY = {
   // ── 위시리스트(출시 알림) 이메일 등록 ─────────────
-  // 정적 사이트라 서버가 없습니다. 이메일을 받을 곳을 정해 endpoint에 넣으세요.
-  //  - Formspree / Getform / Google Apps Script 웹앱 등 POST(FormData)를 받는 주소
+  // 이메일은 구글 시트에 저장됩니다(Google Apps Script 웹 앱).
+  //  - endpoint: 웹 앱 URL (https://script.google.com/macros/s/…/exec)
+  //    설치 방법과 스크립트 코드는 저장소의 scripts/orbitparty-wishlist.gs 참고
   //  - 비워 두면 방문자의 메일 앱이 열려 fallbackEmail 로 등록 메일을 보냅니다.
-  // TODO: endpoint 확정, 개인정보 수집·이용 안내 문구(보유 기간 등) 확인
+  // TODO: 개인정보 수집·이용 안내 문구(보유 기간 등) 최종 확인
   wishlist: {
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbyk4G2gb1xJ7JPIclnlUedlMJnI5O3tFYPU-vZrQoqCe4KPEGyOzQHlfVHJKZHEaSdG0A/exec",
     fallbackEmail: "contact@teomestudio.com",
     privacy: {
       items: "이메일 주소",
       purpose: "ORBIT PARTY 출시·테스트 소식 안내",
-      retention: "출시 안내 발송 후 또는 동의 철회 시 지체 없이 파기"
+      retention: "출시 안내 발송 후 또는 동의 철회 시 지체 없이 파기",
+      storage: "Google 스프레드시트 (Google LLC, 해외 서버에 저장)"
     }
   },
 

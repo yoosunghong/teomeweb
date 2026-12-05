@@ -11,6 +11,7 @@
  *  platforms : ["PC", "Mobile", ...]
  *  cover     : 커버 이미지 경로 (예: "assets/games/mygame.jpg"), 없으면 비워두기
  *  url       : 커버(배너)·제목 클릭 시 이동할 주소, 없으면 비워두기
+ *              (http로 시작하면 새 탭, "orbitparty/" 같은 사이트 내부 경로는 같은 탭)
  *  links     : [{ label: "Steam", url: "https://..." }, ...]
  */
 window.TEOME_GAMES = [
@@ -23,6 +24,17 @@ window.TEOME_GAMES = [
     platforms: ["PC"],
     cover: "assets/games/illova.webp",
     url: "https://illova.app",
+    links: []
+  },
+  {
+    title: "Orbit Party",
+    tagline: "행성을 키워라, 그리고 던져라! — 최대 8인 파티 서바이벌",
+    genre: "Party Brawler",
+    year: "TBA",
+    status: "development",
+    platforms: ["PC"],
+    cover: "assets/games/orbitparty.webp",
+    url: "orbitparty/",
     links: []
   },
   {

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ORBIT PARTY (오르빗파티) | Teome Studio</title>
+  <meta name="description" content="ILLOVA의 왕들이 우주에 떠 있는 경기장에서 맞붙습니다. 흩어진 우주 물질을 모아 자기 몸보다 몇 배나 큰 행성을 키우고, 조준해서 던져 상대를 폭발과 함께 날려 버리세요.">
+  <meta name="theme-color" content="#1B1442">
+  <link rel="canonical" href="https://teomestudio.com/orbitparty/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Teome Studio">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="ORBIT PARTY (오르빗파티) — 행성을 키워라, 그리고 던져라!">
+  <meta property="og:description" content="우주 물질을 모아 행성을 키우고, 던져서 상대를 경기장 밖으로 날려 버리는 최대 8인 파티 서바이벌. 개발 중.">
+  <meta property="og:url" content="https://teomestudio.com/orbitparty/">
+  <meta property="og:image" content="https://teomestudio.com/assets/games/orbitparty/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="여러 플레이어가 각자 행성을 들고 난투하는 ORBIT PARTY 게임 화면">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ORBIT PARTY (오르빗파티)">
+  <meta name="twitter:description" content="행성을 키워라, 그리고 던져라! 최대 8인 물리 기반 파티 서바이벌. 개발 중.">
+  <meta name="twitter:image" content="https://teomestudio.com/assets/games/orbitparty/og.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "ORBIT PARTY",
+    "alternateName": "오르빗파티",
+    "url": "https://teomestudio.com/orbitparty/",
+    "image": "https://teomestudio.com/assets/games/orbitparty/og.jpg",
+    "description": "ILLOVA 세계관의 왕들이 우주 경기장에서 행성을 키우고 던져 상대를 날려 버리는 물리 기반 멀티플레이 아레나 서바이벌.",
+    "genre": ["Party", "Brawler", "Arena Survival"],
+    "gamePlatform": "PC",
+    "operatingSystem": "Windows",
+    "applicationCategory": "Game",
+    "playMode": ["MultiPlayer", "SinglePlayer"],
+    "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 8 },
+    "inLanguage": "ko",
+    "author": { "@type": "Organization", "name": "Teome Studio", "url": "https://teomestudio.com/" },
+    "trailer": {
+      "@type": "VideoObject",
+      "name": "ORBIT PARTY 게임플레이 — 플레이어 시점",
+      "description": "소행성 정원 경기장의 플레이어 시점 게임플레이 30초",
+      "thumbnailUrl": "https://teomestudio.com/assets/games/orbitparty/trailer-poster.jpg",
+      "contentUrl": "https://teomestudio.com/assets/games/orbitparty/trailer-1080.mp4",
+      "uploadDate": "2026-12-05",
+      "duration": "PT30S"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <link rel="preload" as="image" type="image/webp"
+        href="../assets/games/orbitparty/hero-poster-1280.webp"
+        imagesrcset="../assets/games/orbitparty/hero-poster-640.webp 640w, ../assets/games/orbitparty/hero-poster-1280.webp 1280w, ../assets/games/orbitparty/hero-poster-1920.webp 1920w"
+        imagesizes="100vw" fetchpriority="high">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jua&family=Lilita+One&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="orbitparty.css?v=3">
+</head>
+<body class="op">
+  <a class="op-skip" href="#pitch">본문 바로가기</a>
+
+  <!-- 사이트 공통 헤더 (홈과 동일) -->
+  <header class="nav">
+    <a class="nav__logo" href="../" aria-label="Teome 홈">
+      <img src="../assets/logo-white.png" alt="Teome" width="484" height="100">
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a href="../#games">Games</a>
+      <a href="../#philosophy">Philosophy</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO ─────────────────────────────── -->
+    <section class="hero-op" aria-labelledby="op-title">
+      <div class="hero-op__media" aria-hidden="true">
+        <img class="hero-op__poster"
+             src="../assets/games/orbitparty/hero-poster-1280.webp"
+             srcset="../assets/games/orbitparty/hero-poster-640.webp 640w, ../assets/games/orbitparty/hero-poster-1280.webp 1280w, ../assets/games/orbitparty/hero-poster-1920.webp 1920w"
+             sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
+        <!-- 데스크톱 + 모션 허용 환경에서만 JS가 src를 붙입니다(모바일·reduced-motion은 포스터만) -->
+        <video class="hero-op__video" muted loop playsinline preload="none"
+               data-mp4="../assets/games/orbitparty/hero-loop-720.mp4"></video>
+      </div>
+
+      <div class="hero-op__body">
+        <p class="pill pill--live"><span class="pill__dot" aria-hidden="true"></span>개발 중 · PC (Windows)</p>
+        <h1 class="logo" id="op-title">
+          <span class="logo__planet" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><defs><radialGradient id="lp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#FF9F5A"/><stop offset="1" stop-color="#C2456B"/></radialGradient></defs><path d="M10 74 A52 16 -18 0 1 108 40" fill="none" stroke="#C9B6FF" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="60" r="34" fill="url(#lp)" stroke="#221756" stroke-width="5"/><circle cx="48" cy="52" r="7" fill="#FFE9A8" opacity=".7"/><circle cx="70" cy="72" r="5" fill="#C2456B" opacity=".6"/><path d="M108 40 A52 16 -18 0 1 10 74" fill="none" stroke="#C9B6FF" stroke-width="7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="logo__en">ORBIT <br>PARTY</span>
+          <span class="logo__ko">오르빗파티</span>
+        </h1>
+        <p class="hero-op__copy">행성을 키워라, 그리고 던져라!</p>
+        <p class="hero-op__lead">우주 물질을 모아 내 몸보다 몇 배 큰 행성을 키우고, 던져서 상대를 경기장 밖으로 날려 버리는 파티 서바이벌.</p>
+        <div class="hero-op__cta">
+          <a class="btn btn--gold" href="#wishlist">위시리스트 등록</a>
+          <a class="btn btn--ghost" href="#trailer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>플레이 영상 보기</a>
+        </div>
+        <ul class="hero-op__meta" aria-label="게임 정보 요약">
+          <li>최대 8인</li><li>경기당 3~5분</li><li>AI 봇 오프라인 플레이</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PITCH ────────────────────────────── -->
+    <section class="band band--lav" id="pitch" aria-labelledby="pitch-title">
+      <div class="wrap pitch">
+        <div class="pitch__text">
+          <h2 class="h2" id="pitch-title">ILLOVA의 왕들이<br>우주 경기장에서 맞붙는다</h2>
+          <p class="body-l">흩어진 우주 물질을 모아 자기 몸보다 몇 배나 큰 행성을 키우고, 조준해서 던져 상대를 폭발과 함께 날려 버리세요. 무엇을 모으느냐에 따라 행성의 능력이 달라지고, 키울지 던질지의 판단이 승부를 가릅니다.</p>
+          <p class="pitch__chips">
+            <span>물리 기반 아레나 서바이벌</span><span>3인칭</span><span>1:1 결투 ~ 8인 난투</span><span>ILLOVA 스핀오프</span>
+          </p>
+        </div>
+        <ul class="stats" aria-label="숫자로 보는 ORBIT PARTY">
+          <li class="stat stat--gold"><b>8<small>인</small></b><span>한 경기 최대 인원</span></li>
+          <li class="stat stat--mint"><b>3~5<small>분</small></b><span>한 판의 길이</span></li>
+          <li class="stat stat--sky"><b>5<small>종</small></b><span>우주 물질</span></li>
+          <li class="stat stat--pink"><b>15<small>종</small></b><span>행성 특성</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TRAILER ──────────────────────────── -->
+    <section class="band band--violet" id="trailer" aria-labelledby="trailer-title">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="h2" id="trailer-title">30초 플레이 영상</h2>
+          <div class="tabs" role="tablist" aria-label="영상 선택">
+            <button class="tab" role="tab" id="tab-player" aria-selected="true" aria-controls="panel-player">플레이어 시점</button>
+            <button class="tab" role="tab" id="tab-arena" aria-selected="false" aria-controls="panel-arena" tabindex="-1">경기장 전경</button>
+          </div>
+        </div>
+        <div class="screen">
+          <div role="tabpanel" id="panel-player" aria-labelledby="tab-player">
+            <video controls preload="none" playsinline width="1920" height="1080"
+                   poster="../assets/games/orbitparty/trailer-poster.webp"
+                   aria-label="ORBIT PARTY 게임플레이 영상, 플레이어 시점 30초">
+              <source src="../assets/games/orbitparty/trailer-1080.webm" type="video/webm">
+              <source src="../assets/games/orbitparty/trailer-1080.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div role="tabpanel" id="panel-arena" aria-labelledby="tab-arena" hidden>
+            <video controls preload="none" playsinline width="1920" height="1080"
+                   poster="../assets/games/orbitparty/arena-poster.webp"
+                   aria-label="ORBIT PARTY 게임플레이 영상, 소행성 정원 경기장 전경 30초">
+              <source src="../assets/games/orbitparty/arena-1080.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <p class="note">소행성 정원(Asteroid Garden) 경기장, 개발 중인 화면입니다. 소리가 있으니 재생 전 볼륨을 확인하세요.</p>
+      </div>
+    </section>
+
+    <!-- LOOP + FEATURES ──────────────────── -->
+    <section class="band band--mint" id="features" aria-labelledby="loop-title">
+      <div class="wrap">
+        <h2 class="h2" id="loop-title">한 판은 이렇게 흘러가요</h2>
+        <ol class="loop" id="op-loop"></ol>
+      </div>
+    </section>
+    <section class="band band--lav band--tight" aria-label="핵심 재미">
+      <div class="wrap features" id="op-features"></div>
+    </section>
+
+    <!-- PLANET LAB ───────────────────────── -->
+    <section class="band band--night" id="matter" aria-labelledby="lab-title">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="h2" id="lab-title">행성 연구소</h2>
+          <p class="head-row__aside">물질 5종 × 특성 3종. 무엇을 얼마나 모으느냐가 행성의 모습과 능력을 바꿉니다.</p>
+        </div>
+        <div class="lab">
+          <div class="lab__stage">
+            <svg class="lab__planet" id="lab-planet" viewBox="0 0 400 400" role="img" aria-label="모은 물질로 자란 행성"></svg>
+            <div class="lab__pops" id="lab-pops" aria-live="polite"></div>
+            <p class="lab__count" id="lab-count"></p>
+          </div>
+          <div class="lab__panel">
+            <p class="lab__hint">물질을 눌러 행성을 키워 보세요. 같은 물질을 3번 모으면 그 물질의 특성 하나가 붙고, 같은 특성은 중첩됩니다.</p>
+            <div class="lab__buttons" id="lab-buttons"></div>
+            <div class="lab__mix" id="lab-mix" aria-label="행성 구성"></div>
+            <div class="lab__traits">
+              <p class="lab__label">붙은 특성</p>
+              <ul id="lab-traits"></ul>
+            </div>
+            <div class="lab__foot">
+              <button class="btn btn--small" type="button" id="lab-throw">던지기</button>
+              <button class="btn btn--small btn--line" type="button" id="lab-reset">처음부터</button>
+              <span class="lab__demo">웹 체험용 데모입니다. 실제 게임의 수치와 다를 수 있어요.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h3">물질별 특성 한눈에 보기</h3>
+        <div class="matters" id="op-matters"></div>
+      </div>
+    </section>
+
+    <!-- KINGS ────────────────────────────── -->
+    <section class="band band--lav" id="kings" aria-labelledby="kings-title">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="h2" id="kings-title">ILLOVA의 네 왕</h2>
+          <p class="head-row__aside">능력치는 모두 같아요. 외형과 성격, 움직임이 다를 뿐.</p>
+        </div>
+        <div class="kings" id="op-kings"></div>
+      </div>
+    </section>
+
+    <!-- MODES & ARENAS ───────────────────── -->
+    <section class="band band--violet" id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <h2 class="h2" id="modes-title">모드를 고르고, 규칙을 섞고</h2>
+        <div class="modes" id="op-modes"></div>
+
+        <div class="rules-row">
+          <div class="rules-row__head">
+            <h3 class="h3">특수 규칙</h3>
+            <p>여러 개를 동시에 켤 수 있어요.</p>
+          </div>
+          <ul class="rules" id="op-rules"></ul>
+        </div>
+
+        <div class="volley" id="op-extra"></div>
+      </div>
+    </section>
+
+    <section class="band band--night" id="arenas" aria-labelledby="arenas-title">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 class="h2" id="arenas-title">대표 경기장</h2>
+          <p class="head-row__aside">팀전 전용, 정거장형, 배구 코트까지 다수의 경기장이 준비되어 있어요.</p>
+        </div>
+        <div class="arenas" id="op-arenas"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY ──────────────────────────── -->
+    <section class="band band--violet" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <h2 class="h2" id="gallery-title">스크린샷</h2>
+        <ul class="gallery" id="op-gallery"></ul>
+      </div>
+    </section>
+
+    <!-- WISHLIST ─────────────────────────── -->
+    <section class="band band--gold" id="wishlist" aria-labelledby="wish-title">
+      <div class="wrap wish">
+        <div class="wish__text">
+          <p class="logo logo--small" aria-hidden="true"><span class="logo__en">ORBIT PARTY</span></p>
+          <h2 class="h2" id="wish-title">출시 소식을 가장 먼저 받아 보세요</h2>
+          <p class="body-l">이메일을 남겨 주시면 ORBIT PARTY의 출시와 테스트 소식을 알려 드립니다.</p>
+        </div>
+        <form class="form" id="op-wish-form" novalidate>
+          <label class="form__label" for="op-email">이메일</label>
+          <div class="form__row">
+            <input class="form__input" id="op-email" name="email" type="email"
+                   inputmode="email" autocomplete="email" placeholder="you@example.com"
+                   required aria-describedby="op-form-status">
+            <button class="btn btn--violet" type="submit">위시리스트 등록</button>
+          </div>
+          <!-- 스팸 봇 방지용(사람에게는 보이지 않음) -->
+          <input class="form__hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="form__consent">
+            <input type="checkbox" name="consent" id="op-consent" required>
+            <span>[필수] 개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <details class="form__privacy">
+            <summary>수집 항목과 이용 목적 보기</summary>
+            <dl id="op-privacy"></dl>
+            <p>동의를 거부할 수 있으며, 이 경우 위시리스트 등록이 제한됩니다.</p>
+          </details>
+          <p class="form__status" id="op-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- INFO ─────────────────────────────── -->
+    <section class="band band--deep" id="info" aria-labelledby="info-title">
+      <div class="wrap info">
+        <div>
+          <h2 class="h3" id="info-title">게임 정보</h2>
+          <dl class="info__list">
+            <div><dt>개발</dt><dd>Teome Studio</dd></div>
+            <div><dt>엔진</dt><dd>Unity 6 (URP) · Photon Fusion 2</dd></div>
+            <div><dt>플랫폼</dt><dd>PC (Windows)</dd></div>
+            <div><dt>출시</dt><dd>개발 중, 출시 정보는 추후 공개</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2 class="h3">조작</h2>
+          <ul class="keys" id="op-controls"></ul>
+        </div>
+        <div>
+          <h2 class="h3">운영 방침</h2>
+          <p class="info__policy">Pay-to-Win은 없습니다. 경기 밖에서 얻는 보상은 스킨, 이펙트, 감정 표현 같은 치장뿐이에요.</p>
+          <!-- TODO: 스토어 페이지가 생기면 스토어 링크 버튼 추가 -->
+          <a class="info__back" href="../#games"><span aria-hidden="true">←</span> Teome의 다른 게임</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="../assets/logo-white.png" alt="" width="484" height="100" class="footer__logo">
+    <span>© <span id="year">2026</span> Teome Studio</span>
+  </footer>
+
+  <a class="float-cta" id="float-cta" href="#wishlist" aria-hidden="true" tabindex="-1">
+    <span class="float-cta__name">ORBIT PARTY</span>
+    <span class="float-cta__btn">위시리스트 등록</span>
+  </a>
+
+  <!-- 라이트박스 -->
+  <div class="lightbox" id="op-lightbox" role="dialog" aria-modal="true" aria-label="스크린샷 크게 보기" hidden>
+    <button class="lightbox__close" type="button" aria-label="닫기">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="이전 스크린샷">‹</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="">
+      <figcaption class="lightbox__cap"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="다음 스크린샷">›</button>
+  </div>
+
+  <script src="data.js?v=3"></script>
+  <script src="orbitparty.js?v=3"></script>
+  <script src="../main.js"></script>
+</body>
+</html>

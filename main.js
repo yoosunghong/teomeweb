@@ -23,11 +23,14 @@
     games.forEach(function (g, i) {
       var card = el("article", "game game--" + (g.status || "upcoming"));
 
+      var external = g.url && /^https?:\/\//.test(g.url);
       var cover = el(g.url ? "a" : "div", "game__cover");
       if (g.url) {
         cover.href = g.url;
-        cover.target = "_blank";
-        cover.rel = "noopener";
+        if (external) {
+          cover.target = "_blank";
+          cover.rel = "noopener";
+        }
         cover.setAttribute("aria-label", g.title + " 바로가기");
       }
       if (g.cover) {
@@ -49,8 +52,10 @@
       if (g.url) {
         var titleLink = el("a", null, g.title);
         titleLink.href = g.url;
-        titleLink.target = "_blank";
-        titleLink.rel = "noopener";
+        if (external) {
+          titleLink.target = "_blank";
+          titleLink.rel = "noopener";
+        }
         title.appendChild(titleLink);
       } else {
         title.textContent = g.title;

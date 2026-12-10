@@ -1,9 +1,20 @@
 {
   const D = window.ORBIT_PARTY || {};
+  const L = window.ORBIT_PARTY_LOCALE;
   const IMG = "../assets/games/orbitparty/";
   const INK = "#221756";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const LANG_KEY = "orbitparty-language";
+  let lang = "ko";
+  try { if (localStorage.getItem(LANG_KEY) === "en") lang = "en"; } catch (e) {}
+  const localized = (copy) => copy[lang];
+  const message = (key, values = {}) => localized(L.messages[key]).replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const staticCopy = [...document.querySelectorAll("[data-l10n]")].map((element) => {
+    const attr = element.dataset.l10nAttr;
+    const ko = attr ? element.getAttribute(attr) : element.textContent;
+    return { element, attr, copy: { ko, en: L.pageEnglish[element.dataset.l10n] } };
+  });
   const rng = (seed) => {
     let s = (Math.imul(seed, 2654435761) >>> 0) % 2147483647 || 1;
     const next = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -46,31 +57,31 @@
         <path d="M150 74 l8 -18 4 14 14 -10 -4 16 18 2 -16 8 10 12 -16 -4 -2 16 -8 -14 -10 10 2 -16 -16 2 12 -10z" fill="#FF7E6B" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
         <circle cx="206" cy="34" r="10" fill="#FFF1C9" stroke="${INK}" stroke-width="2.5"/><path d="M186 46 l-14 8 M190 54 l-16 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`
   };
-  $("op-loop").innerHTML = (D.flow || []).map((s, i) => `
+  const renderLoop = () => $("op-loop").innerHTML = (D.flow || []).map((s, i) => `
     <li class="loop__step">
       <div class="loop__art">${loopArt[s.icon] ? loopArt[s.icon]() : ""}</div>
       <span class="loop__no">STEP ${i + 1}</span>
-      <strong class="loop__title">${esc(s.title)}</strong>
-      <span class="loop__text">${esc(s.text)}</span>
+      <strong class="loop__title">${esc(localized(s.title))}</strong>
+      <span class="loop__text">${esc(localized(s.text))}</span>
     </li>`).join("");
 
   /* ── Features ──────────────────────────── */
   const featColor = { grow: "#FFD25E", mix: "#7FD8F5", blast: "#FF8FAB", mind: "#8EEFA2" };
-  $("op-features").innerHTML = (D.features || []).map((f) => `
+  const renderFeatures = () => $("op-features").innerHTML = (D.features || []).map((f) => `
     <article class="feature" style="--c:${featColor[f.key] || "#FFD25E"}">
-      <figure class="feature__media">${pic(f.image, f.alt, "(min-width: 900px) 58vw, 100vw")}
-        <span class="feature__tag">${esc(f.title)}</span></figure>
+      <figure class="feature__media">${pic(f.image, localized(f.alt), "(min-width: 900px) 58vw, 100vw")}
+        <span class="feature__tag">${esc(localized(f.title))}</span></figure>
       <div>
-        <h3 class="feature__title">${esc(f.caption)}</h3>
-        <p class="feature__text">${esc(f.text)}</p>
+        <h3 class="feature__title">${esc(localized(f.caption))}</h3>
+        <p class="feature__text">${esc(localized(f.text))}</p>
       </div>
     </article>`).join("");
 
   /* ── Planet Lab ────────────────────────── */
   const M = D.matters || [];
-  const start = () => ({ counts: { rock: 2, fire: 2, ice: 4, gas: 1, metal: 1 }, gauge: { rock: 2, fire: 2, ice: 1, gas: 1, metal: 1 }, traits: { "추워!": 1 } });
+  const traits = Object.fromEntries(M.flatMap((m) => m.traits.map((t) => [t.id, { name: t.name, color: m.color }])));
+  const start = () => ({ counts: { rock: 2, fire: 2, ice: 4, gas: 1, metal: 1 }, gauge: { rock: 2, fire: 2, ice: 1, gas: 1, metal: 1 }, traits: { chill: 1 } });
   let lab = start();
-  const traitColor = (name) => (M.find((m) => m.traits.some((t) => t.name === name)) || { color: "#FFD25E" }).color;
 
   const planetSVG = () => {
     const total = M.reduce((a, m) => a + (lab.counts[m.id] || 0), 0);
@@ -95,7 +106,7 @@
         blobs += `<ellipse cx="${(cx + Math.cos(a) * d).toFixed(1)}" cy="${(cy + Math.sin(a) * d).toFixed(1)}" rx="${brx.toFixed(1)}" ry="${bry.toFixed(1)}" transform="rotate(${Math.round(q() * 180)} ${(cx + Math.cos(a) * d).toFixed(1)} ${(cy + Math.sin(a) * d).toFixed(1)})" fill="${m.color}" stroke="${mixHex(m.color, "#1B1442", 0.35)}" stroke-width="2" opacity=".92"/>`;
       }
     });
-    const moons = Math.min(lab.traits["위성 소환!"] || 0, 3);
+    const moons = Math.min(lab.traits.satellite || 0, 3);
     let moonSvg = "";
     for (let k = 0; k < moons; k++) {
       const t = Math.PI * (0.18 + k * 0.32); // 앞쪽(아래) 반원 위의 점
@@ -123,25 +134,28 @@
       </g>`;
   };
 
-  const renderLab = (anim) => {
-    const svg = $("lab-planet");
-    svg.innerHTML = planetSVG();
-    if (anim) { svg.classList.remove(anim); void svg.getBoundingClientRect(); svg.classList.add(anim); }
+  const renderLabText = () => {
     const total = M.reduce((a, m) => a + (lab.counts[m.id] || 0), 0);
-    $("lab-count").textContent = total ? `모은 물질 ${total}개` : "빈 행성";
+    $("lab-count").textContent = total ? message("matterCollected", { count: total }) : message("emptyPlanet");
     $("lab-buttons").innerHTML = M.map((m) => `
-      <button type="button" class="matter-btn" data-m="${m.id}" style="--m:${m.color}" aria-label="${esc(m.name)} 모으기">
-        <span class="matter-btn__gem" aria-hidden="true"></span>${esc(m.name)}
+      <button type="button" class="matter-btn" data-m="${m.id}" style="--m:${m.color}" aria-label="${esc(message("collectMatter", { name: localized(m.name) }))}">
+        <span class="matter-btn__gem" aria-hidden="true"></span>${esc(localized(m.name))}
         <span class="matter-btn__gauge" aria-hidden="true">${[0, 1, 2].map((k) => `<i class="${k < (lab.gauge[m.id] || 0) ? "on" : ""}"></i>`).join("")}</span>
       </button>`).join("");
     $("lab-mix").innerHTML = M.map((m) => {
       const p = total ? Math.round(((lab.counts[m.id] || 0) / total) * 100) : 0;
-      return `<div class="mix-row" style="--m:${m.color}"><span>${esc(m.name)}</span><span class="mix-row__bar"><i style="width:${p}%"></i></span><span class="mix-row__pct">${p}%</span></div>`;
+      return `<div class="mix-row" style="--m:${m.color}"><span>${esc(localized(m.name))}</span><span class="mix-row__bar"><i style="width:${p}%"></i></span><span class="mix-row__pct">${p}%</span></div>`;
     }).join("");
-    const names = Object.keys(lab.traits).filter((k) => lab.traits[k] > 0);
-    $("lab-traits").innerHTML = names.length
-      ? names.map((k) => `<li style="--m:${traitColor(k)}">${esc(k)}${lab.traits[k] > 1 ? `<b>×${lab.traits[k]}</b>` : ""}</li>`).join("")
-      : `<li class="empty">아직 붙은 특성이 없어요.</li>`;
+    const active = Object.entries(lab.traits);
+    $("lab-traits").innerHTML = active.length
+      ? active.map(([id, count]) => `<li style="--m:${traits[id].color}">${esc(localized(traits[id].name))}${count > 1 ? `<b>×${count}</b>` : ""}</li>`).join("")
+      : `<li class="empty">${esc(message("noTraits"))}</li>`;
+  };
+  const renderLab = (anim) => {
+    const svg = $("lab-planet");
+    svg.innerHTML = planetSVG();
+    if (anim) { svg.classList.remove(anim); void svg.getBoundingClientRect(); svg.classList.add(anim); }
+    renderLabText();
   };
   const pop = (text, color) => {
     const p = document.createElement("span");
@@ -160,8 +174,8 @@
     if (lab.gauge[m.id] >= 3) {
       lab.gauge[m.id] = 0;
       const t = m.traits[Math.floor(Math.random() * m.traits.length)];
-      lab.traits[t.name] = (lab.traits[t.name] || 0) + 1;
-      pop(t.name, m.color);
+      lab.traits[t.id] = (lab.traits[t.id] || 0) + 1;
+      pop(localized(t.name), m.color);
     }
     renderLab("is-bump");
     const again = $("lab-buttons").querySelector(`[data-m="${m.id}"]`);
@@ -169,11 +183,11 @@
   });
   $("lab-throw").addEventListener("click", () => {
     const total = M.reduce((a, m) => a + (lab.counts[m.id] || 0), 0);
-    if (!total) { pop("먼저 물질을 모아요", "#C9B6FF"); return; }
+    if (!total) { pop(message("collectFirst"), "#C9B6FF"); return; }
     const svg = $("lab-planet");
     svg.classList.remove("is-bump");
     svg.classList.add("is-throw");
-    pop("슝~ 펑!", "#FF7E6B");
+    pop(message("throwPop"), "#FF7E6B");
     setTimeout(() => {
       lab = { counts: {}, gauge: {}, traits: {} };
       svg.classList.remove("is-throw");
@@ -181,12 +195,11 @@
     }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 720);
   });
   $("lab-reset").addEventListener("click", () => { lab = start(); renderLab(); });
-  renderLab();
-
-  $("op-matters").innerHTML = M.map((m) => `
+  $("lab-planet").innerHTML = planetSVG();
+  const renderMatters = () => $("op-matters").innerHTML = M.map((m) => `
     <article class="matter" style="--m:${m.color}">
-      <div class="matter__head"><span class="matter-btn__gem" aria-hidden="true"></span><h4 class="matter__name">${esc(m.name)}</h4></div>
-      <ul>${m.traits.map((t) => `<li><strong>${esc(t.name)}</strong><span>${esc(t.text)}</span></li>`).join("")}</ul>
+      <div class="matter__head"><span class="matter-btn__gem" aria-hidden="true"></span><h4 class="matter__name">${esc(localized(m.name))}</h4></div>
+      <ul>${m.traits.map((t) => `<li><strong>${esc(localized(t.name))}</strong><span>${esc(localized(t.text))}</span></li>`).join("")}</ul>
     </article>`).join("");
 
   /* ── Kings ─────────────────────────────── */
@@ -195,12 +208,12 @@
       <circle cx="60" cy="62" r="32" fill="${mixHex(c, "#1B1442", 0.55)}"/>
       <rect x="40" y="88" width="40" height="30" rx="14" fill="${mixHex(c, "#1B1442", 0.55)}"/>
       <text x="60" y="76" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="40" fill="#fff" opacity=".9">?</text></svg>`;
-  $("op-kings").innerHTML = (D.characters || []).map((c) => `
+  const renderKings = () => $("op-kings").innerHTML = (D.characters || []).map((c) => `
     <article class="king" style="--k:${c.accent}">
-      <div class="king__art">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.alt || c.name)}" width="156" height="156" loading="lazy">` : `${silhouette(c.accent)}<span class="king__lock">이미지 공개 예정</span>`}</div>
+      <div class="king__art">${c.image ? `<img src="${esc(c.image)}" alt="${esc(localized(c.alt || c.name))}" width="156" height="156" loading="lazy">` : `${silhouette(c.accent)}<span class="king__lock">${esc(message("portraitPending"))}</span>`}</div>
       <div class="king__body">
-        <h3 class="king__name">${esc(c.name)}<span>${esc(c.en)}</span></h3>
-        <p class="king__desc">${esc(c.desc)}</p>
+        <h3 class="king__name">${esc(localized(c.name))}${lang === "ko" ? `<span lang="en">${esc(c.name.en)}</span>` : ""}</h3>
+        <p class="king__desc">${esc(localized(c.desc))}</p>
       </div>
     </article>`).join("");
 
@@ -218,14 +231,16 @@
   const modeCard = (m) => `
     <article class="mode" style="--c:${modeColor[m.icon]}">
       <svg viewBox="0 0 64 64" aria-hidden="true">${icons[m.icon] || ""}</svg>
-      <span class="mode__en">${esc(m.en)}</span>
-      <h3 class="mode__name">${esc(m.name)}</h3>
-      <p class="mode__text">${esc(m.text)}</p>
+      ${lang === "ko" ? `<span class="mode__en" lang="en">${esc(m.name.en)}</span>` : ""}
+      <h3 class="mode__name">${esc(localized(m.name))}</h3>
+      <p class="mode__text">${esc(localized(m.text))}</p>
     </article>`;
-  $("op-modes").innerHTML = (D.modes || []).map(modeCard).join("");
-  if (D.extraMode) $("op-extra").innerHTML = modeCard(D.extraMode);
-  $("op-rules").innerHTML = (D.rules || []).map((r) => `
-    <li class="rule"><span class="rule__on" aria-hidden="true"></span><h4 class="rule__name">${esc(r.name)}</h4><p class="rule__text">${esc(r.text)}</p></li>`).join("");
+  const renderModes = () => {
+    $("op-modes").innerHTML = (D.modes || []).map(modeCard).join("");
+    if (D.extraMode) $("op-extra").innerHTML = modeCard(D.extraMode);
+    $("op-rules").innerHTML = (D.rules || []).map((r) => `
+      <li class="rule"><span class="rule__on" aria-hidden="true"></span><h4 class="rule__name">${esc(localized(r.name))}</h4><p class="rule__text">${esc(localized(r.text))}</p></li>`).join("");
+  };
 
   /* ── Arenas ────────────────────────────── */
   const disc = (cx, cy, rx, ry, top, side, h = 14) =>
@@ -251,22 +266,22 @@
       <ellipse cx="160" cy="112" rx="22" ry="7.5" fill="#0B0820"/>
       <path d="M96 100 q40 -16 64 6 M222 124 q-40 14 -64 -8" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`
   };
-  $("op-arenas").innerHTML = (D.arenas || []).map((a, i) => `
+  const renderArenas = () => $("op-arenas").innerHTML = (D.arenas || []).map((a, i) => `
     <article class="arena">
       <div class="arena__art">${a.image
-        ? `<img src="${IMG}${a.image}-640.webp" srcset="${IMG}${a.image}-640.webp 640w, ${IMG}${a.image}-1280.webp 1280w" sizes="(min-width: 960px) 30vw, 90vw" alt="소행성 정원 경기장 실제 게임 화면" loading="lazy" width="640" height="360">`
-        : `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(a.name)} 경기장 일러스트">${(arenaArt[a.theme] || arenaArt.little)("sky" + i)}</svg>`}
-        ${a.note ? `<span class="arena__badge">${esc(a.note)}</span>` : ""}</div>
+        ? `<img src="${IMG}${a.image}-640.webp" srcset="${IMG}${a.image}-640.webp 640w, ${IMG}${a.image}-1280.webp 1280w" sizes="(min-width: 960px) 30vw, 90vw" alt="${esc(message("arenaScreenshot", { name: localized(a.name) }))}" loading="lazy" width="640" height="360">`
+        : `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(message("arenaIllustration", { name: localized(a.name) }))}">${(arenaArt[a.theme] || arenaArt.little)("sky" + i)}</svg>`}
+        ${a.note ? `<span class="arena__badge">${esc(localized(a.note))}</span>` : ""}</div>
       <div class="arena__body">
-        <span class="arena__en">${esc(a.en)}</span>
-        <h3 class="arena__name">${esc(a.name)}</h3>
-        <p class="arena__text">${esc(a.text)}</p>
+        ${lang === "ko" ? `<span class="arena__en" lang="en">${esc(a.name.en)}</span>` : ""}
+        <h3 class="arena__name">${esc(localized(a.name))}</h3>
+        <p class="arena__text">${esc(localized(a.text))}</p>
       </div>
     </article>`).join("");
 
   /* ── Controls ──────────────────────────── */
-  $("op-controls").innerHTML = (D.controls || []).map((c) =>
-    `<li><span class="keys__caps">${c.keys.map((k) => `<kbd>${esc(k)}</kbd>`).join("")}</span><span class="keys__label">${esc(c.label)}</span></li>`).join("");
+  const renderControls = () => $("op-controls").innerHTML = (D.controls || []).map((c) =>
+    `<li><span class="keys__caps">${c.keys.map((k) => `<kbd>${esc(typeof k === "string" ? k : localized(k))}</kbd>`).join("")}</span><span class="keys__label">${esc(localized(c.label))}</span></li>`).join("");
 
   /* ── Gallery + lightbox ────────────────── */
   const G = D.gallery || [];
@@ -274,10 +289,10 @@
   const lbImg = lb.querySelector(".lightbox__img");
   const lbCap = lb.querySelector(".lightbox__cap");
   let cur = 0, opener = null;
-  $("op-gallery").innerHTML = G.map((g, i) => `
+  const renderGallery = () => $("op-gallery").innerHTML = G.map((g, i) => `
     <li class="shot">
-      <button type="button" class="shot__btn" data-i="${i}" aria-label="스크린샷 ${i + 1} 크게 보기: ${esc(g.caption)}">${pic(g.image, g.alt, "(min-width: 900px) 40vw, 85vw")}</button>
-      <p class="shot__cap">${esc(g.caption)}</p>
+      <button type="button" class="shot__btn" data-i="${i}" aria-label="${esc(message("viewScreenshot", { index: i + 1, caption: localized(g.caption) }))}">${pic(g.image, localized(g.alt), "(min-width: 900px) 40vw, 85vw")}</button>
+      <p class="shot__cap">${esc(localized(g.caption))}</p>
     </li>`).join("");
   const show = (i) => {
     cur = (i + G.length) % G.length;
@@ -285,14 +300,14 @@
     lbImg.src = `${IMG}${g.image}-1920.webp`;
     lbImg.srcset = `${IMG}${g.image}-1280.webp 1280w, ${IMG}${g.image}-1920.webp 1920w`;
     lbImg.sizes = "100vw";
-    lbImg.alt = g.alt;
-    lbCap.textContent = `${cur + 1} / ${G.length} · ${g.caption}`;
+    lbImg.alt = localized(g.alt);
+    lbCap.textContent = `${cur + 1} / ${G.length} · ${localized(g.caption)}`;
   };
-  const closeLb = () => { lb.hidden = true; document.body.classList.remove("op-lock"); if (opener) opener.focus(); };
+  const closeLb = () => { lb.hidden = true; document.body.classList.remove("op-lock"); $("op-gallery").querySelector(`[data-i="${opener}"]`)?.focus(); };
   $("op-gallery").addEventListener("click", (e) => {
     const b = e.target.closest(".shot__btn");
     if (!b) return;
-    opener = b; show(+b.dataset.i); lb.hidden = false;
+    opener = +b.dataset.i; show(opener); lb.hidden = false;
     document.body.classList.add("op-lock");
     lb.querySelector(".lightbox__close").focus();
   });
@@ -374,52 +389,101 @@
   }
 
   /* ── Wishlist form ─────────────────────── */
-  {
+  const setupWishlist = () => {
     const cfg = D.wishlist || {};
     const form = $("op-wish-form"), status = $("op-form-status"), email = $("op-email"), consent = $("op-consent");
     const submit = form.querySelector("button[type=submit]");
     const KEY = "orbitparty-wishlist";
-    if (cfg.privacy) {
-      $("op-privacy").innerHTML = [["수집 항목", cfg.privacy.items], ["이용 목적", cfg.privacy.purpose], ["보유·이용 기간", cfg.privacy.retention], ["보관 위치", cfg.privacy.storage]].filter(([, v]) => v)
-        .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-    }
-    const say = (msg, type) => { status.textContent = msg; status.className = "form__status" + (type ? " is-" + type : ""); };
-    try { const saved = localStorage.getItem(KEY); if (saved) say(`${saved} 주소로 이미 위시리스트에 등록하셨어요.`, "ok"); } catch (e) {}
+    let currentStatus;
+    const renderStatus = () => {
+      if (!currentStatus) return;
+      const { key, type, values } = currentStatus;
+      status.textContent = message(key, values);
+      status.className = "form__status" + (type ? " is-" + type : "");
+    };
+    const say = (key, type, values) => { currentStatus = { key, type, values }; renderStatus(); };
+    const showEmailError = () => { say("invalidEmail", "error"); email.setAttribute("aria-invalid", "true"); email.focus(); };
+    const showConsentError = () => { say("noConsent", "error"); consent.focus(); };
+    try { const saved = localStorage.getItem(KEY); if (saved) say("alreadyRegistered", "ok", { email: saved }); } catch (e) {}
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (form.company && form.company.value) return;
       const value = email.value.trim();
-      if (!value || !email.checkValidity()) { say("올바른 이메일 주소를 입력해 주세요.", "error"); email.setAttribute("aria-invalid", "true"); email.focus(); return; }
+      if (!value || !email.checkValidity()) { showEmailError(); return; }
       email.removeAttribute("aria-invalid");
-      if (!consent.checked) { say("개인정보 수집·이용에 동의해 주세요.", "error"); consent.focus(); return; }
-      const done = (msg) => { try { localStorage.setItem(KEY, value); } catch (err) {} say(msg, "ok"); form.reset(); };
+      if (!consent.checked) { showConsentError(); return; }
+      const done = (key) => { try { localStorage.setItem(KEY, value); } catch (err) {} say(key, "ok", { email: value }); form.reset(); };
       if (cfg.endpoint) {
         // Google Apps Script 웹 앱: form-urlencoded 본문(사전 요청 없는 단순 요청) → { ok, duplicate?, error? } JSON
-        const body = new URLSearchParams({ email: value, consent: "yes", game: "orbitparty", lang: "ko", company: "" });
-        submit.disabled = true; say("등록 중입니다…");
+        const body = new URLSearchParams({ email: value, consent: "yes", game: "orbitparty", lang, company: "" });
+        submit.disabled = true; say("registering");
         fetch(cfg.endpoint, { method: "POST", body })
           .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
           .then((res) => {
             if (res && res.ok) {
-              done(res.duplicate
-                ? `${value} 은(는) 이미 위시리스트에 등록되어 있어요. 출시 소식을 보내 드릴게요.`
-                : `위시리스트에 등록되었습니다! 출시 소식을 ${value} 로 보내 드릴게요.`);
+              done(res.duplicate ? "duplicate" : "registered");
             } else if (res && res.error === "invalid_email") {
-              say("올바른 이메일 주소를 입력해 주세요.", "error"); email.setAttribute("aria-invalid", "true"); email.focus();
+              showEmailError();
             } else if (res && res.error === "no_consent") {
-              say("개인정보 수집·이용에 동의해 주세요.", "error"); consent.focus();
+              showConsentError();
             } else {
               throw new Error("bad_response");
             }
           })
-          .catch(() => say("등록에 실패했습니다. 잠시 후 다시 시도해 주세요.", "error"))
+          .catch(() => say("registrationFailed", "error"))
           .then(() => { submit.disabled = false; });
       } else {
-        const subject = "[ORBIT PARTY] 위시리스트 등록";
-        const body = `ORBIT PARTY 출시 소식을 받고 싶습니다.\n\n이메일: ${value}\n개인정보 수집·이용 동의: 예`;
+        const subject = message("emailSubject");
+        const body = message("emailBody", { email: value });
         window.location.href = `mailto:${cfg.fallbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        say("메일 앱이 열리면 전송 버튼을 눌러 등록을 완료해 주세요.", "ok");
+        say("sendEmail", "ok");
       }
     });
+    return () => {
+      if (cfg.privacy) {
+        const fields = [["privacyItems", cfg.privacy.items], ["privacyPurpose", cfg.privacy.purpose],
+          ["privacyRetention", cfg.privacy.retention], ["privacyStorage", cfg.privacy.storage]];
+        $("op-privacy").innerHTML = fields.filter(([, value]) => value)
+          .map(([key, value]) => `<dt>${esc(message(key))}</dt><dd>${esc(localized(value))}</dd>`).join("");
+      }
+      renderStatus();
+    };
+  };
+  const renderWishlist = setupWishlist();
+
+  const languageSwitch = $("op-language");
+  const languageButtons = [...languageSwitch.querySelectorAll("[data-lang]")];
+  const renderLocale = () => {
+    document.documentElement.lang = lang;
+    for (const { element, attr, copy } of staticCopy) {
+      const value = localized(copy);
+      if (attr) element.setAttribute(attr, value);
+      else element.textContent = value;
+    }
+    for (const button of languageButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+    }
+    renderLoop();
+    renderFeatures();
+    renderLabText();
+    $("lab-pops").replaceChildren();
+    renderMatters();
+    renderKings();
+    renderModes();
+    renderArenas();
+    renderControls();
+    renderGallery();
+    if (!lb.hidden) show(cur);
+    renderWishlist();
+  };
+  for (const button of languageButtons) {
+    button.addEventListener("click", () => {
+      if (lang === button.dataset.lang) return;
+      lang = button.dataset.lang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      renderLocale();
+    });
   }
+  renderLocale();
+  languageSwitch.hidden = false;
 }

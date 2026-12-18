@@ -64,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jua&family=Lilita+One&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="orbitparty.css?v=7">
+  <link rel="stylesheet" href="orbitparty.css?v=8">
 </head>
 <body class="op">
   <a class="op-skip" href="#pitch" data-l10n="skip">본문 바로가기</a>
@@ -242,11 +242,32 @@
       </div>
     </section>
 
+    <!-- CO-OP EXPEDITION · CHAPTER 1 ─────── -->
+    <section class="band band--deep" id="expedition" aria-labelledby="ex-title">
+      <div class="wrap">
+        <div class="ex-hero">
+          <img class="ex-hero__art" src="../assets/games/orbitparty/pve-c1-key-1280.webp"
+               srcset="../assets/games/orbitparty/pve-c1-key-640.webp 640w, ../assets/games/orbitparty/pve-c1-key-1280.webp 1280w"
+               sizes="(min-width: 1200px) 1120px, 92vw" alt="" width="1280" height="720" loading="lazy">
+          <div class="ex-hero__body">
+            <p class="ex-hero__tag"><span data-l10n="exMode">협동전 · 오르빗 원정</span><b>CHAPTER 01</b></p>
+            <h2 class="h2" id="ex-title" data-l10n="exTitle">작전명: 초신성</h2>
+            <p class="ex-hero__lead" data-l10n="exLead">티너시티의 생산공장에 침투해, 비밀리에 개발 중인 파괴병기 ‘타이탄 A’를 파괴하세요.</p>
+            <p class="ex-hero__story" data-l10n="exStory">행성 하나를 지울 수 있는 파괴병기가 티너시티 외곽 공장에서 조립되고 있다는 첩보가 들어왔어요. 원정대는 출하 전에 공장 가장 깊은 곳까지 들어가야 해요.</p>
+            <ul class="ex-hero__facts" id="op-ex-facts" aria-label="챕터 1 요약" data-l10n="exFacts" data-l10n-attr="aria-label"></ul>
+          </div>
+        </div>
+
+        <ol class="stages" id="op-ex-stages"></ol>
+        <ul class="ex-points" id="op-ex-points"></ul>
+      </div>
+    </section>
+
     <section class="band band--night" id="arenas" aria-labelledby="arenas-title">
       <div class="wrap">
         <div class="head-row">
           <h2 class="h2" id="arenas-title" data-l10n="arenasTitle">대표 경기장</h2>
-          <p class="head-row__aside" data-l10n="arenasIntro">팀전 전용, 정거장형, 배구 코트까지 다수의 경기장이 준비되어 있어요.</p>
+          <p class="head-row__aside" data-l10n="arenasIntro">로봇 도시, 은하 산호초, 행성 심층 동굴까지. 팀전 전용 맵과 배구 코트도 있어요.</p>
         </div>
         <div class="arenas" id="op-arenas"></div>
       </div>
@@ -339,9 +360,9 @@
     <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="다음 스크린샷" data-l10n="nextShot" data-l10n-attr="aria-label">›</button>
   </div>
 
-  <script src="locale.js?v=7"></script>
-  <script src="data.js?v=7"></script>
-  <script src="orbitparty.js?v=7"></script>
+  <script src="locale.js?v=8"></script>
+  <script src="data.js?v=8"></script>
+  <script src="orbitparty.js?v=8"></script>
   <script src="../main.js"></script>
 </body>
 </html>

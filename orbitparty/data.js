@@ -111,12 +111,12 @@ window.ORBIT_PARTY = (() => {
       }
     ],
 
-    // image 가 비어 있으면 자리표시가 나옵니다.
+    // image 가 비어 있으면 자리표시가 나옵니다. 초상은 게임 대기실 캐릭터 변경 창의 렌더입니다.
     characters: [
-      { name: copy("바닐", "Vanil"), desc: copy("무심하고 서툴지만 따뜻한 왕", "An aloof, awkward king with a warm heart."), accent: "#FFD98A", image: "../assets/games/orbitparty/vanil-portrait.webp", alt: copy("바닐 초상화", "Portrait of Vanil") },
-      { name: copy("소다", "Soda"), desc: copy("밝고 직설적인 왕", "A cheerful, outspoken king."), accent: "#7FDCF0" },
-      { name: copy("베리", "Berry"), desc: copy("까칠하고 승부욕이 강한 왕", "A prickly and fiercely competitive king."), accent: "#FF8FAB" },
-      { name: copy("초", "Cho"), desc: copy("능청스럽지만 침착한 왕", "A sly, even-tempered king."), accent: "#C89B76" }
+      { name: copy("바닐", "Vanil"), desc: copy("무심하고 서툴지만 따뜻한 왕", "An aloof, awkward king with a warm heart."), accent: "#FFD98A", image: "../assets/games/orbitparty/king-vanil.webp", alt: copy("흰 머리에 졸린 듯한 눈의 바닐 초상", "Portrait of Vanil, with white hair and sleepy eyes") },
+      { name: copy("소다", "Soda"), desc: copy("밝고 직설적인 왕", "A cheerful, outspoken king."), accent: "#7FDCF0", image: "../assets/games/orbitparty/king-soda.webp", alt: copy("하얀 단발에 파란 눈의 소다 초상", "Portrait of Soda, with a white bob and blue eyes") },
+      { name: copy("베리", "Berry"), desc: copy("까칠하고 승부욕이 강한 왕", "A prickly and fiercely competitive king."), accent: "#FF8FAB", image: "../assets/games/orbitparty/king-berry.webp", alt: copy("주황빛 긴 머리에 새침한 눈의 베리 초상", "Portrait of Berry, with long orange hair and a sharp look") },
+      { name: copy("초", "Cho"), desc: copy("능청스럽지만 침착한 왕", "A sly, even-tempered king."), accent: "#C89B76", image: "../assets/games/orbitparty/king-cho.webp", alt: copy("갈색 웨이브 머리에 나비넥타이를 한 초 초상", "Portrait of Cho, with wavy brown hair and a bow tie") }
     ],
 
     modes: [
@@ -140,14 +140,44 @@ window.ORBIT_PARTY = (() => {
         "Team volleyball with a single planet. Jump into it to spike it. The first team to 7 points wins.")
     },
 
+    // 게임 맵 카탈로그 (Planetoss MapCatalog) 의 현재 맵과 맵 선택 화면 일러스트
     arenas: [
-      { theme: "little", image: "hero-poster", name: copy("리틀 오빗", "The Little Orbit"), text: copy("언덕과 수정 기둥이 있는 표준 원형 경기장", "A classic circular arena with hills and crystal pillars"), note: copy("최신 스크린샷 속 무대", "Featured in the latest screenshots") },
-      { theme: "garden", image: "planet-brawl", name: copy("소행성 정원", "Asteroid Garden"), text: copy("소행성과 수정이 빽빽한 넓은 경기장. 엄폐 후 기습.", "A wide arena packed with asteroids and crystals. Use cover to set up an ambush."), note: copy("영상 속 무대", "Featured in gameplay footage") },
-      { theme: "frozen", name: copy("얼어붙은 달", "Frozen Moon"), text: copy("미끄러운 얼음 바닥, 넉백에 한참 미끄러짐", "Slippery ice sends you sliding after a hit") },
-      { theme: "volcanic", name: copy("화산 별", "Volcanic Star"), text: copy("주기적으로 용암이 분출하는 좁은 경기장", "A tight arena with periodic lava eruptions") },
-      { theme: "broken", name: copy("부서진 은하", "Broken Galaxy"), text: copy("여러 조각으로 갈라진 플랫폼, 틈은 점프·대시로", "Jump and dash across gaps between broken platforms") },
-      { theme: "blackhole", name: copy("블랙홀", "Black Hole"), text: copy("중앙 블랙홀이 모든 것을 끌어당김", "A black hole at the center pulls everything toward it") }
+      { image: "arena-little-orbit", name: copy("리틀 오빗", "Little Orbit"), text: copy("우주에 떠 있는 원형 경기장. 언덕과 수정 기둥이 있는 표준 맵이에요.", "A round arena floating in space, with hills and crystal pillars.") },
+      { image: "arena-teener", name: copy("티너시티 아레나", "Teener City Arena"), text: copy("로봇 산업 도시 한가운데의 대칭 경기장. 붉은 에너지 코어와 장갑 블록이 여섯 방향으로 놓여 있어요.", "A symmetrical arena in the heart of a robot industrial city. Red energy cores and armored blocks repeat in six directions.") },
+      { image: "arena-lagoon-ring", name: copy("라군 링", "Lagoon Ring"), text: copy("은하 산호초를 한 바퀴 도는 순환형 경기장. 가운데가 뚫려 있어 안쪽으로 밀리면 그대로 추락!", "A ring-shaped arena around a galactic reef. Get pushed into the open center and you fall!") },
+      { image: "arena-crystal-core", name: copy("크리스탈 코어", "Crystal Core"), text: copy("행성 심층의 좁은 경기장. 굵은 결정 기둥이 중앙을 둘러싸 시야와 행성을 가로막아요.", "A tight arena deep inside a planet. Thick crystal pillars block sight and incoming planets.") },
+      { image: "arena-core-gate", name: copy("코어 게이트", "Core Gate"), note: copy("팀전 전용", "Team only"), text: copy("에너지 분계선이 두 진영을 갈라요. 넘어가려면 아군이나 내 행성의 폭발 넉백을 이용하세요.", "An energy divider splits the two sides. Cross it with blast knockback from your own planet or an ally’s.") },
+      { image: "arena-crystal-rift", name: copy("수정 협곡", "Crystal Gorge"), note: copy("팀전 전용", "Team only"), text: copy("깊은 협곡으로 갈라진 두 암반. 분계선은 폭발 넉백으로만 넘을 수 있고, 떨어지면 끝!", "A deep chasm splits two rocky platforms. Only blast knockback gets you across, and a fall ends it!") },
+      { image: "arena-coral", name: copy("산호 군도", "Coral Archipelago"), note: copy("개인전 전용", "Free-for-all only"), text: copy("은하 산호초 위에 떠 있는 섬들. 빛나는 테두리 바깥으로 떨어지지 않게 조심하세요.", "Islands floating over a galactic reef. Don’t fall past the glowing edges.") },
+      { image: "arena-mecha-bridge", name: copy("메카 브릿지", "Mecha Bridge"), note: copy("개인전 전용", "Free-for-all only"), text: copy("금속 패널로 짠 로봇 도시의 발판. 노란 경계 패널 바깥은 낙하 구역이에요.", "Platforms of precision metal panels in the robot city. Past the yellow edge panels is a long drop.") },
+      { image: "arena-lagoon-court", name: copy("라군 코트", "Lagoon Court"), note: copy("행성 배구", "Planet Volleyball"), text: copy("산호초 위 네트 양쪽의 레드·블루 코트. 행성 하나로 랠리를 이어 가요.", "Red and blue courts on either side of a net above the reef, with one planet in play.") }
     ],
+
+    // 협동전 (오르빗 원정) 챕터 1. Planetoss ExpeditionData.OperationSupernova 기준
+    expedition: {
+      key: "pve-c1-key",
+      stages: [
+        { image: copy("pve-c1-factory", "pve-c1-factory-en"), name: copy("티너시티 생산공장", "Teener City Factory"), goal: copy("워커 전원 섬멸", "Eliminate all Walkers"),
+          text: copy("순찰 드론과 워커 로봇이 지키는 생산 라인. 모두 쓰러뜨린 뒤 과반수가 다음 방 문 앞에 모이면 격벽이 열려요.", "A production line guarded by patrol drones and Walker robots. Take them all down, then gather a majority at the next door to open the bulkhead."),
+          alt: copy("생산공장에서 타이탄 A가 경고 방송을 하고, 바닐이 순찰 구역에 들어선 장면", "Titan A issues a warning as Vanil enters the patrolled factory floor") },
+        { image: copy("pve-c1-charge", "pve-c1-charge-en"), name: copy("에너지 충전실", "Energy Charging Room"), goal: copy("에너지 구체 충전", "Charge the Energy Orb"),
+          text: copy("세 방향에서 몰려오는 웨이브를 막으며 중앙의 에너지 구체를 100%까지 충전하세요. 구체가 부서지면 원정 실패!", "Hold off waves from three gates while the central energy orb charges to 100%. If the orb breaks, the expedition fails!"),
+          alt: copy("중앙 에너지 구체가 빛을 내며 충전되고, 동료들이 그 주위를 지키는 장면", "The central energy orb glows as it charges while teammates guard it") },
+        { image: copy("pve-c1-titan", "pve-c1-titan-en"), name: copy("타이탄 격납고", "Titan Hangar"), goal: copy("타이탄 A 파괴", "Destroy Titan A"),
+          text: copy("방어막에 싸인 파괴병기와의 3페이즈 보스전. 로켓 펀치를 피해 두 팔을 부수고, 중력장과 레이저포를 버티고, 안전 제한이 풀린 타이탄을 끝까지 몰아붙이세요.", "A three-phase boss fight. Dodge rocket punches to break both arms, survive the gravity field and laser cannon, then finish off Titan A once its safety limits are off."),
+          alt: copy("방어막에 싸인 타이탄 A가 분리된 주먹을 휘두르는 격납고 보스전 장면", "Titan A readies a rocket punch while the crew fights back in the hangar") }
+      ],
+      facts: [
+        { value: copy("1~4인", "1–4"), label: copy("협동 원정", "co-op players") },
+        { value: copy("3", "3"), label: copy("스테이지", "stages") },
+        { value: copy("3페이즈", "3 phases"), label: copy("보스 타이탄 A", "boss: Titan A") }
+      ],
+      points: [
+        copy("스테이지를 넘을 때마다 ‘은하의 축복’ 중 하나를 골라 챕터가 끝날 때까지 강해져요.", "Pick a Galactic Blessing between stages. It powers you up for the rest of the chapter."),
+        copy("쓰러진 동료는 그 자리에 남은 별빛 영혼 곁으로 가면 부활시킬 수 있어요.", "Revive downed teammates by reaching the Star Soul they leave behind."),
+        copy("혼자서도, AI 동료와도, 친구와도 플레이할 수 있어요.", "Play solo, with AI teammates, or with friends.")
+      ]
+    },
 
     // image 는 문자열 하나, 또는 언어별 copy("한국어판", "영어판") 파일 이름
     gallery: [

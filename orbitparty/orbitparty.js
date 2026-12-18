@@ -36,7 +36,6 @@
     for (let i = 0; i < n; i++) s += `<circle cx="${(r() * W).toFixed(1)}" cy="${(r() * H).toFixed(1)}" r="${(0.6 + r() * 1.4).toFixed(2)}" fill="#fff" opacity="${(0.25 + r() * op * 0.7).toFixed(2)}"/>`;
     return s;
   };
-  const sky = (id) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A2C8F"/><stop offset="1" stop-color="#1B1442"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>`;
 
   /* ── Loop (한 판의 흐름) ───────────────── */
   const loopArt = {
@@ -771,34 +770,11 @@
   };
 
   /* ── Arenas ────────────────────────────── */
-  const disc = (cx, cy, rx, ry, top, side, h = 14) =>
-    `<ellipse cx="${cx}" cy="${cy + h}" rx="${rx}" ry="${ry}" fill="${side}"/><rect x="${cx - rx}" y="${cy}" width="${rx * 2}" height="${h}" fill="${side}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${top}"/>`;
-  const crystal = (x, y, h, c) => `<path d="M${x} ${y} l5 -${h * 0.75} l-5 -${h * 0.25} l-5 ${h * 0.25}z" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
-  const arenaArt = {
-    little: (id) => `${sky(id)}${stars(320, 180, 40, 3)}${disc(160, 112, 128, 44, "#ECE7FB", "#A79BD6")}
-      <ellipse cx="160" cy="112" rx="70" ry="22" fill="none" stroke="#C9C0EC" stroke-width="2"/>
-      <ellipse cx="110" cy="104" rx="24" ry="9" fill="#BDEBD0"/><ellipse cx="206" cy="118" rx="28" ry="10" fill="#BDEBD0"/>
-      ${crystal(78, 112, 34, "#9FF0D0")}${crystal(240, 104, 30, "#FFE9A8")}${crystal(160, 96, 26, "#9FF0D0")}`,
-    frozen: (id) => `${sky(id)}${stars(320, 180, 40, 9)}<circle cx="262" cy="40" r="26" fill="#EAF6FF"/><circle cx="252" cy="34" r="6" fill="#C9E4F5"/>
-      ${disc(160, 114, 130, 44, "#D3F2FF", "#7FB8D8")}
-      <path d="M80 110 q30 -6 60 4 M150 124 q40 -10 80 0 M110 98 q20 -4 40 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
-      ${crystal(96, 116, 26, "#BDEBFF")}${crystal(226, 110, 22, "#BDEBFF")}`,
-    volcanic: (id) => `${sky(id)}${stars(320, 180, 34, 15)}${disc(160, 116, 96, 34, "#5B3A4A", "#2E1A26", 16)}
-      <ellipse cx="136" cy="112" rx="22" ry="7" fill="#FF7A2F"/><ellipse cx="190" cy="122" rx="16" ry="5" fill="#FFB24A"/>
-      <path d="M136 108 q-4 -40 6 -62 M190 118 q8 -26 2 -44" stroke="#FF7A2F" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"/>
-      <circle cx="144" cy="40" r="6" fill="#FFB24A"/><circle cx="192" cy="68" r="4" fill="#FF7A2F"/><circle cx="126" cy="58" r="3.5" fill="#FFD25E"/>`,
-    broken: (id) => `${sky(id)}${stars(320, 180, 40, 21)}${disc(92, 118, 56, 20, "#E4DEF8", "#9C90CF", 12)}${disc(214, 126, 62, 22, "#E4DEF8", "#9C90CF", 12)}${disc(160, 78, 44, 15, "#E4DEF8", "#9C90CF", 10)}${disc(262, 74, 30, 10, "#E4DEF8", "#9C90CF", 8)}
-      <path d="M130 112 q14 -26 26 -24" stroke="#FFD25E" stroke-width="2.5" stroke-dasharray="2 6" fill="none" stroke-linecap="round"/>`,
-    blackhole: (id) => `${sky(id)}${stars(320, 180, 40, 27)}${disc(160, 114, 130, 44, "#DCD3F5", "#9C90CF")}
-      <ellipse cx="160" cy="112" rx="58" ry="19" fill="#FF8A5B" opacity=".55"/><ellipse cx="160" cy="112" rx="40" ry="13" fill="#9B5BFF" opacity=".75"/>
-      <ellipse cx="160" cy="112" rx="22" ry="7.5" fill="#0B0820"/>
-      <path d="M96 100 q40 -16 64 6 M222 124 q-40 14 -64 -8" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`
-  };
-  const renderArenas = () => $("op-arenas").innerHTML = (D.arenas || []).map((a, i) => `
+  const shot = (name, sizes, alt, w = [640, 1280]) =>
+    `<img src="${IMG}${name}-${w[0]}.webp" srcset="${w.map((n) => `${IMG}${name}-${n}.webp ${n}w`).join(", ")}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" width="640" height="360">`;
+  const renderArenas = () => $("op-arenas").innerHTML = (D.arenas || []).map((a) => `
     <article class="arena">
-      <div class="arena__art">${a.image
-        ? `<img src="${IMG}${a.image}-640.webp" srcset="${IMG}${a.image}-640.webp 640w, ${IMG}${a.image}-1280.webp 1280w" sizes="(min-width: 960px) 30vw, 90vw" alt="${esc(message("arenaScreenshot", { name: localized(a.name) }))}" loading="lazy" width="640" height="360">`
-        : `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(message("arenaIllustration", { name: localized(a.name) }))}">${(arenaArt[a.theme] || arenaArt.little)("sky" + i)}</svg>`}
+      <div class="arena__art">${shot(a.image, "(min-width: 960px) 30vw, 90vw", message("arenaView", { name: localized(a.name) }))}
         ${a.note ? `<span class="arena__badge">${esc(localized(a.note))}</span>` : ""}</div>
       <div class="arena__body">
         ${lang === "ko" ? `<span class="arena__en" lang="en">${esc(a.name.en)}</span>` : ""}
@@ -806,6 +782,25 @@
         <p class="arena__text">${esc(localized(a.text))}</p>
       </div>
     </article>`).join("");
+
+  /* ── Co-op expedition, chapter 1 ───────── */
+  const renderExpedition = () => {
+    const ex = D.expedition;
+    if (!ex) return;
+    $("op-ex-facts").innerHTML = ex.facts.map((f) =>
+      `<li><b>${esc(localized(f.value))}</b><span>${esc(localized(f.label))}</span></li>`).join("");
+    $("op-ex-points").innerHTML = ex.points.map((t) => `<li>${esc(localized(t))}</li>`).join("");
+    $("op-ex-stages").innerHTML = ex.stages.map((st, i) => `
+      <li class="stage">
+        <div class="stage__art">${shot(fileName(st.image), "(min-width: 960px) 30vw, 90vw", localized(st.alt), [640, 1280, 1920])}
+          <span class="stage__num">STAGE ${i + 1}</span></div>
+        <div class="stage__body">
+          <h4 class="stage__name">${esc(localized(st.name))}</h4>
+          <p class="stage__goal"><span>${esc(message("stageGoal"))}</span> ${esc(localized(st.goal))}</p>
+          <p class="stage__text">${esc(localized(st.text))}</p>
+        </div>
+      </li>`).join("");
+  };
 
   /* ── Controls ──────────────────────────── */
   const renderControls = () => $("op-controls").innerHTML = (D.controls || []).map((c) =>
@@ -985,6 +980,7 @@
     renderKings();
     renderModes();
     renderArenas();
+    renderExpedition();
     renderControls();
     renderGallery();
     if (!lb.hidden) show(cur);

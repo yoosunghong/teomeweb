@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://teomestudio.com/assets/games/orbitparty/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="여러 플레이어가 각자 행성을 들고 난투하는 ORBIT PARTY 게임 화면">
+  <meta property="og:image:alt" content="리틀 오빗 경기장에서 6인 난투가 시작되는 ORBIT PARTY 게임 화면">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ORBIT PARTY (오르빗파티)">
   <meta name="twitter:description" content="행성을 키워라, 그리고 던져라! 최대 8인 물리 기반 파티 서바이벌. 개발 중.">
@@ -64,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jua&family=Lilita+One&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="orbitparty.css?v=6">
+  <link rel="stylesheet" href="orbitparty.css?v=7">
 </head>
 <body class="op">
   <a class="op-skip" href="#pitch" data-l10n="skip">본문 바로가기</a>
@@ -93,9 +93,6 @@
              src="../assets/games/orbitparty/hero-poster-1280.webp"
              srcset="../assets/games/orbitparty/hero-poster-640.webp 640w, ../assets/games/orbitparty/hero-poster-1280.webp 1280w, ../assets/games/orbitparty/hero-poster-1920.webp 1920w"
              sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
-        <!-- 데스크톱 + 모션 허용 환경에서만 JS가 src를 붙입니다(모바일·reduced-motion은 포스터만) -->
-        <video class="hero-op__video" muted loop playsinline preload="none"
-               data-mp4="../assets/games/orbitparty/hero-loop-720.mp4"></video>
       </div>
 
       <div class="hero-op__body">
@@ -190,8 +187,10 @@
         <div class="lab">
           <div class="lab__stage">
             <svg class="lab__planet" id="lab-planet" viewBox="0 0 400 400" role="img" aria-label="모은 물질로 자란 행성" data-l10n="labPlanet" data-l10n-attr="aria-label"></svg>
+            <canvas class="lab__fx" id="lab-fx" aria-hidden="true"></canvas>
             <div class="lab__pops" id="lab-pops" aria-live="polite"></div>
             <p class="lab__count" id="lab-count"></p>
+            <div class="lab__result" id="lab-result" role="status" hidden></div>
           </div>
           <div class="lab__panel">
             <p class="lab__hint" data-l10n="labHint">물질을 눌러 행성을 키워 보세요. 같은 물질을 3번 모으면 그 물질의 특성 하나가 붙고, 같은 특성은 중첩됩니다.</p>
@@ -340,9 +339,9 @@
     <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="다음 스크린샷" data-l10n="nextShot" data-l10n-attr="aria-label">›</button>
   </div>
 
-  <script src="locale.js?v=6"></script>
-  <script src="data.js?v=6"></script>
-  <script src="orbitparty.js?v=6"></script>
+  <script src="locale.js?v=7"></script>
+  <script src="data.js?v=7"></script>
+  <script src="orbitparty.js?v=7"></script>
   <script src="../main.js"></script>
 </body>
 </html>

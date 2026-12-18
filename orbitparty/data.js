@@ -31,8 +31,8 @@ window.ORBIT_PARTY = (() => {
         key: "grow", title: copy("성장", "Grow"),
         text: copy("우주 물질을 모을수록 머리 위 행성이 커지고 강해집니다. 대신 무거워져서 이동도, 투척도 느려집니다.",
           "Collect cosmic matter to make the planet above your head bigger and stronger. The extra weight slows you down and makes your throws slower."),
-        image: "grown-planet",
-        alt: copy("몸보다 몇 배 큰 행성을 머리 위에 든 바닐과 파워 업·파편화 특성 표시", "Vanil holding a planet several times his size, with the Power Up and Fragmentation traits on screen"),
+        image: "match-giant",
+        alt: copy("팀전에서 바닐 바로 앞의 상대가 몸보다 몇 배 큰 행성을 머리 위에 든 장면", "In a team battle, the rival right in front of Vanil holds a planet several times their size overhead"),
         caption: captions.grow
       },
       {
@@ -141,20 +141,21 @@ window.ORBIT_PARTY = (() => {
     },
 
     arenas: [
-      { theme: "little", name: copy("리틀 오빗", "The Little Orbit"), text: copy("언덕과 수정 기둥이 있는 표준 원형 경기장", "A classic circular arena with hills and crystal pillars") },
-      { theme: "garden", image: "planet-brawl", name: copy("소행성 정원", "Asteroid Garden"), text: copy("소행성과 수정이 빽빽한 넓은 경기장. 엄폐 후 기습.", "A wide arena packed with asteroids and crystals. Use cover to set up an ambush."), note: copy("영상·스크린샷 속 무대", "Featured in gameplay footage") },
+      { theme: "little", image: "hero-poster", name: copy("리틀 오빗", "The Little Orbit"), text: copy("언덕과 수정 기둥이 있는 표준 원형 경기장", "A classic circular arena with hills and crystal pillars"), note: copy("최신 스크린샷 속 무대", "Featured in the latest screenshots") },
+      { theme: "garden", image: "planet-brawl", name: copy("소행성 정원", "Asteroid Garden"), text: copy("소행성과 수정이 빽빽한 넓은 경기장. 엄폐 후 기습.", "A wide arena packed with asteroids and crystals. Use cover to set up an ambush."), note: copy("영상 속 무대", "Featured in gameplay footage") },
       { theme: "frozen", name: copy("얼어붙은 달", "Frozen Moon"), text: copy("미끄러운 얼음 바닥, 넉백에 한참 미끄러짐", "Slippery ice sends you sliding after a hit") },
       { theme: "volcanic", name: copy("화산 별", "Volcanic Star"), text: copy("주기적으로 용암이 분출하는 좁은 경기장", "A tight arena with periodic lava eruptions") },
       { theme: "broken", name: copy("부서진 은하", "Broken Galaxy"), text: copy("여러 조각으로 갈라진 플랫폼, 틈은 점프·대시로", "Jump and dash across gaps between broken platforms") },
       { theme: "blackhole", name: copy("블랙홀", "Black Hole"), text: copy("중앙 블랙홀이 모든 것을 끌어당김", "A black hole at the center pulls everything toward it") }
     ],
 
+    // image 는 문자열 하나, 또는 언어별 copy("한국어판", "영어판") 파일 이름
     gallery: [
-      { image: "matter-pickup", alt: copy("소행성 정원에서 우주 물질을 모아 행성에 '추워' 특성이 붙는 장면", "A planet gains the Chill trait after its player collects cosmic matter in Asteroid Garden"), caption: captions.mix },
-      { image: "grown-planet", alt: copy("성장한 행성을 머리 위에 들고 소행성 정원을 달리는 바닐", "Vanil running through Asteroid Garden with a giant planet overhead"), caption: captions.grow },
-      { image: "planet-throw", alt: copy("상대가 던진 거대한 행성이 바닐 쪽으로 날아오는 장면", "An opponent’s giant planet flying toward Vanil"), caption: captions.mind },
-      { image: "impact", alt: copy("폭발에 맞아 피해 숫자 16과 함께 공중으로 날아가는 캐릭터", "A character knocked into the air by an explosion, with 16 damage shown on screen"), caption: captions.blast },
-      { image: "planet-brawl", alt: copy("여러 플레이어가 각자 행성을 들고 소행성 정원에서 난투하는 전경", "Several players carrying planets and brawling in Asteroid Garden"), caption: copy("최대 8명이 각자의 행성을 들고 벌이는 난투", "Up to 8 players brawl, each with a planet of their own.") }
+      { image: copy("lobby-main", "lobby-main-en"), alt: copy("ORBIT PARTY 메인 화면. 원형 무대 위의 바닐과 방 만들기·방 찾기·꾸미기·튜토리얼 메뉴", "The ORBIT PARTY main menu, with Vanil on a round stage beside the Create Room, Find Room, Customize, and Tutorial buttons"), caption: copy("메인 화면: 방을 만들거나 찾아서 바로 출발", "Main menu: create or find a room and jump right in.") },
+      { image: "lobby-rooms", alt: copy("모드·맵·인원 필터와 방 다섯 개가 보이는 방 목록 화면", "The room browser, with mode, map, and player-count filters and five open rooms"), caption: copy("방 목록: 모드·맵·인원으로 골라 참가", "Room browser: filter by mode, map, and player count.") },
+      { image: "hero-poster", alt: copy("리틀 오빗 경기장 위로 START! 문구가 뜨며 6인 난투가 시작되는 장면", "A six-player brawl kicks off on The Little Orbit as START! flashes across the arena"), caption: copy("START! 리틀 오빗에서 시작되는 6인 난투", "START! A six-player brawl begins on The Little Orbit.") },
+      { image: "match-brawl", alt: copy("행성 폭발에 맞은 캐릭터가 기절하고, 화면 왼쪽에 링아웃 알림이 뜬 개인전 장면", "A free-for-all where a character is stunned by a planet blast while a Ring-Out alert appears on the left"), caption: captions.blast },
+      { image: "match-giant", alt: copy("팀전에서 바닐 바로 앞의 상대가 몸보다 몇 배 큰 행성을 머리 위에 든 장면", "In a team battle, the rival right in front of Vanil holds a planet several times their size overhead"), caption: captions.grow }
     ],
 
     controls: [

@@ -46,7 +46,15 @@
       img.alt = "";
       img.loading = "lazy";
       if (g.focus) img.style.objectPosition = g.focus;
-      cover.appendChild(img);
+      var picture = el("picture");
+      if (g.coverMobile) {
+        var source = el("source");
+        source.media = "(max-width: 760px)";
+        source.srcset = g.coverMobile;
+        picture.appendChild(source);
+      }
+      picture.appendChild(img);
+      cover.appendChild(picture);
     } else {
       var blank = el("div", "game__blank");
       blank.innerHTML = BLANK;

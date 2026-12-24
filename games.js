@@ -10,6 +10,7 @@
  *  status    : "released" | "development" | "upcoming"
  *  platforms : ["PC", "Mobile", ...]
  *  cover     : 커버 이미지 경로 (예: "assets/games/mygame.jpg"), 없으면 비워두기
+ *  coverMobile : (선택) 모바일 카드용 세로 커버 (2:3)
  *  focus     : (선택) 커버를 자를 때 기준 위치 (예: "50% 60%")
  *  url       : 커버(배너)·제목 클릭 시 이동할 주소, 없으면 비워두기
  *              (http로 시작하면 새 탭, "orbitparty/" 같은 사이트 내부 경로는 같은 탭)
@@ -33,8 +34,8 @@ window.TEOME_GAMES = [
     year: "TBA",
     status: "development",
     platforms: ["PC"],
-    cover: "assets/home/orbit-cover.webp",
-    focus: "87% 50%",
+    cover: "assets/home/orbit-card.webp",
+    coverMobile: "assets/home/orbit-card-mobile.webp",
     url: "orbitparty/"
   },
   {

@@ -1,8 +1,10 @@
-/* Teome 홈 — 화이트 배경 · 블랙 포인트
+/* Teome 홈 — 화이트 배경 · 보라 포인트
    데스크톱(761px~)과 모바일(~760px)의 디자인이 서로 다릅니다. */
 :root {
   --bg: #fff;
   --ink: #0b0b0b;
+  --accent: #6938d9;
+  --accent-soft: #d6c5ff;
   --text: #333;
   --muted: #666;
   --line: #d9d9d9;
@@ -25,9 +27,9 @@ img { max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 p, h1, h2, h3, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-::selection { background: var(--ink); color: #fff; }
-.skip { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 10px 16px; background: var(--ink); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent); color: #fff; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 30; padding: 10px 16px; background: var(--accent); color: #fff; }
 .skip:focus { top: 12px; }
 
 /* ── 공통 요소 ───────────────────────── */
@@ -40,13 +42,13 @@ ul { list-style: none; }
 .arrow { width: 20px; height: 20px; flex: none; transition: transform .25s ease; }
 .btn {
   display: inline-flex; align-items: center; gap: 14px; min-height: 50px; padding: 0 28px;
-  border: 1px solid var(--ink); border-radius: 99px; background: var(--ink); color: #fff;
+  border: 1px solid var(--accent); border-radius: 99px; background: var(--accent); color: #fff;
   font: 600 17px/1 var(--latin); cursor: pointer; transition: background .2s, color .2s;
 }
-.btn:hover { background: #fff; color: var(--ink); }
+.btn:hover { background: #fff; color: var(--accent); }
 .btn:hover .arrow { transform: translateX(4px); }
-.btn--line { min-height: 42px; padding: 0 24px; background: #fff; color: var(--ink); font-size: 16px; }
-.btn--line:hover { background: var(--ink); color: #fff; }
+.btn--line { min-height: 42px; padding: 0 24px; background: #fff; color: var(--accent); font-size: 16px; }
+.btn--line:hover { background: var(--accent); color: #fff; }
 
 /* ── Nav ─────────────────────────────── */
 .nav {
@@ -57,9 +59,10 @@ ul { list-style: none; }
 .nav__links { display: flex; gap: clamp(28px, 5vw, 72px); font: 600 17px/1 var(--latin); }
 .nav__links a { position: relative; padding: 12px 0; text-transform: uppercase; }
 .nav__links a::after {
-  content: ""; position: absolute; inset: auto 0 2px; height: 3px; background: var(--ink);
+  content: ""; position: absolute; inset: auto 0 2px; height: 3px; background: var(--accent);
   transform: scaleX(0); transition: transform .25s ease;
 }
+.nav__links a:hover, .nav__links a.is-active { color: var(--accent); }
 .nav__links a:hover::after, .nav__links a.is-active::after { transform: none; }
 
 .section { width: 100%; padding-inline: var(--gutter); }
@@ -105,11 +108,11 @@ a.game__card:hover img { transform: scale(1.04); }
   .game__cover { aspect-ratio: 16 / 9; }
   .game__title { left: 22px; right: 22px; bottom: 14px; font: 400 clamp(28px, 2.7vw, 46px)/1.1 var(--hand); transform: rotate(-2deg); transform-origin: 0 100%; }
   .game__info { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 18px; font: 500 15px/1.3 var(--latin); }
-  .game__info .pill { padding: 7px 14px; background: var(--ink); color: #fff; font-size: 13px; }
+  .game__info .pill { padding: 7px 14px; background: var(--accent); color: #fff; font-size: 13px; }
   .game--upcoming .game__info .pill { background: #666; }
-  .game__go { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; flex: none; border: 1.5px solid var(--ink); border-radius: 50%; transition: background .2s, color .2s; }
+  .game__go { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; flex: none; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 50%; transition: background .2s, color .2s; }
   .game__go .arrow { width: 17px; height: 17px; }
-  a.game__card:hover .game__go { background: var(--ink); color: #fff; }
+  a.game__card:hover .game__go { background: var(--accent); color: #fff; }
   .game__tags { display: none; }
 
   .philo { padding-top: clamp(56px, 6vw, 104px); }
@@ -119,13 +122,12 @@ a.game__card:hover img { transform: scale(1.04); }
   .philo__body { padding-left: clamp(24px, 3.6vw, 64px); border-left: 1px solid #888; font-size: clamp(14px, 1.15vw, 18px); color: var(--text); }
   .philo__body .btn { margin-top: 16px; }
   .philo__art { margin-right: calc(var(--gutter) * -.6); }
-  .philo__art img { width: 100%; mix-blend-mode: multiply; }
   .pillars { grid-column: 1 / -1; display: none; grid-template-columns: repeat(3, 1fr); margin-top: 28px; padding: 34px 0; background: var(--soft); border-radius: 16px; }
   .pillars.is-open { display: grid; }
   #philo-toggle[aria-expanded="true"] .arrow { transform: rotate(90deg); }
 
   .contact { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-block: clamp(40px, 4vw, 64px); }
-  .contact a { font: 600 clamp(22px, 2.3vw, 36px)/1.2 var(--latin); letter-spacing: -.025em; border-bottom: 2px solid var(--ink); }
+  .contact a { font: 600 clamp(22px, 2.3vw, 36px)/1.2 var(--latin); letter-spacing: -.025em; border-bottom: 2px solid var(--accent); }
 
   .footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin: 0 var(--gutter); padding: 34px 0 40px; border-top: 1.5px solid var(--ink); }
   .footer .wordmark { justify-self: start; }
@@ -146,12 +148,13 @@ a.game__card:hover img { transform: scale(1.04); }
   .philo__art { grid-column: 1 / -1; width: 70%; margin: 16px auto 0; }
 }
 
-.philo mark { color: inherit; background: linear-gradient(#c9c9c9, #c9c9c9) 0 92% / 100% .2em no-repeat; }
+.philo__art img { width: 100%; }
+.philo mark { color: inherit; background: linear-gradient(var(--accent-soft), var(--accent-soft)) 0 92% / 100% .2em no-repeat; }
 
 /* 기둥(특징) 3개 */
 .pillars li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 8px; }
 .pillars li + li { border-left: 1px solid var(--line); }
-.pillars svg { width: 34px; height: 34px; margin-bottom: 8px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pillars svg { width: 34px; height: 34px; margin-bottom: 8px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .pillars b { font: 700 16px/1.3 var(--latin); }
 .pillars span { font-size: 14px; color: var(--muted); }
 
@@ -179,9 +182,9 @@ a.game__card:hover img { transform: scale(1.04); }
   .hero__hand { display: block; font: 400 clamp(42px, 13vw, 84px)/1.02 var(--hand); transform: rotate(-4deg); transform-origin: 0 60%; }
   .hero__under { position: relative; display: inline-block; }
   .hero__under svg { position: absolute; left: 0; bottom: -11px; width: 100%; height: 15px; overflow: visible; }
-  .hero__under path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .hero__under path { fill: none; stroke: var(--accent-soft); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
   .hero__lead { margin: 22px 0 16px; font-size: 15px; font-weight: 500; line-height: 1.6; }
-  .hero .btn { min-height: 46px; padding: 0 22px; border-color: #fff; background: #fff; color: var(--ink); font-size: 15px; }
+  .hero .btn { min-height: 46px; padding: 0 22px; border-color: #fff; background: #fff; color: var(--accent); font-size: 15px; }
   .hero__art { position: absolute; z-index: 1; inset: auto 0 0; height: 80vw; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
   .hero__art img { width: 100%; height: 100%; object-fit: cover; object-position: 88% 50%; }
   .hero__wave { position: absolute; z-index: 2; left: 0; bottom: -2px; width: 100%; height: 30px; fill: var(--bg); pointer-events: none; }
@@ -190,10 +193,10 @@ a.game__card:hover img { transform: scale(1.04); }
   .games__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
   .games .title { font: 600 30px/1.1 "Fredoka", var(--latin); letter-spacing: -.01em; }
   .games .title span { position: relative; }
-  .spark { position: absolute; left: calc(100% - 2px); top: -16px; width: 26px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+  .spark { position: absolute; left: calc(100% - 2px); top: -16px; width: 26px; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
   .filters { display: flex; gap: 6px; }
   .filters button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--ink); font: 600 12px/1 var(--latin); cursor: pointer; }
-  .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .games__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
   .game__card { border-radius: 14px; }
   .game__cover { aspect-ratio: 2 / 3; }
@@ -203,14 +206,13 @@ a.game__card:hover img { transform: scale(1.04); }
   .game__tags .pill { padding: 4px 8px; background: rgba(255, 255, 255, .88); color: var(--ink); font-size: 10.5px; line-height: 1.2; }
 
   .philo { margin-top: 38px; padding: 34px 0 30px; background: var(--soft); }
-  .philo__inner { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 14px; align-items: start; }
+  .philo__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
   .philo .eyebrow { margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
   .philo .title { font: 700 clamp(20px, 6vw, 42px)/1.35 var(--sans); letter-spacing: -.045em; white-space: nowrap; }
   .philo__body { grid-column: 1; margin-top: 12px; font-size: 13.5px; line-height: 1.65; color: var(--text); }
-  .philo__art { position: relative; grid-column: 2; grid-row: 1 / 3; align-self: center; margin-right: 4px; padding: 7px 7px 18px; background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .16); transform: rotate(5deg); }
-  .philo__art::before { content: ""; position: absolute; z-index: 1; top: -9px; right: -8px; width: 62px; height: 20px; background: rgba(120, 120, 120, .5); transform: rotate(14deg); }
-  .philo__art img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 38% 50%; }
-  .philo__cat { position: absolute; right: -6px; bottom: -18px; width: 52px; transform: rotate(-5deg); }
+  .philo__art { position: relative; width: 96%; margin: 28px auto 0; padding: 12px 10px 20px; background: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); transform: rotate(2deg); }
+  .philo__art::before { content: ""; position: absolute; top: -10px; right: -8px; width: 62px; height: 20px; background: rgba(214, 197, 255, .8); transform: rotate(14deg); }
+  .philo__cat { position: absolute; right: -6px; bottom: -18px; width: 52px; transform: rotate(-2deg); }
   .pillars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); margin: 38px -8px 0; }
   .pillars li { padding: 0 4px; }
   .pillars b { font-size: 12.5px; }

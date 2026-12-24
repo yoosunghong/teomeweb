@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Teome — Game Studio</title>
-  <meta name="description" content="Teome는 덜어낼수록 선명해지는 게임을 만드는 인디 게임 스튜디오입니다.">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Teome는 다양한 장르와 새로운 시도로 기억에 남는 게임을 만드는 인디 게임 스튜디오입니다.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://teomestudio.com/">
 
   <meta property="og:type" content="website">
@@ -20,65 +20,117 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@500;600;700;800;900&family=Fredoka:wght@600&family=Noto+Sans+KR:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+  <!-- 홈 전용. style.css · main.js 는 orbitparty/ 페이지가 사용합니다. -->
+  <link rel="stylesheet" href="home.css?v=2">
 </head>
 <body>
+  <a class="skip" href="#games">본문 바로가기</a>
+
+  <!-- d-only: 데스크톱 전용 / m-only: 모바일 전용 (기준 760px) -->
   <header class="nav">
-    <a class="nav__logo" href="#top" aria-label="Teome 홈">
-      <img src="assets/logo-white.png" alt="Teome" width="484" height="100">
-    </a>
+    <a class="wordmark" href="#top" aria-label="Teome 홈">TEOME<i class="d-only">.</i></a>
     <nav class="nav__links" aria-label="주요 메뉴">
       <a href="#games">Games</a>
-      <a href="#philosophy">Philosophy</a>
+      <a href="#philosophy"><span class="d-only">Philosophy</span><span class="m-only">Studio</span></a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- HERO : 로고 + 스튜디오 철학 한 줄 -->
+    <!-- HERO -->
     <section class="hero">
-      <h1 class="hero__logo">
-        <img src="assets/logo-white.png" alt="Teome" width="484" height="100">
-      </h1>
-      <a class="hero__scroll" href="#games">Our Games <span aria-hidden="true">↓</span></a>
+      <div class="hero__text">
+        <p class="eyebrow eyebrow--line d-only">Independent Game Studio</p>
+        <h1 class="hero__title">
+          <span class="d-only">Different Games,<br>New Worlds.</span>
+          <span class="hero__hand m-only">Small team,<br>Big <span class="hero__under">adventures!<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C60 5 130 3 196 5 150 8 120 11 104 18"/></svg></span></span>
+        </h1>
+        <p class="hero__lead d-only">Teome는 다양한 장르와 새로운 시도로<br>기억에 남는 게임을 만드는 인디 게임 스튜디오입니다.</p>
+        <p class="hero__lead m-only">작은 팀이 만드는<br>크고 특별한 게임들.</p>
+        <a class="btn" href="#games"><span class="d-only">Our Games</span><span class="m-only">Explore Games</span><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <a class="hero__art" href="orbitparty/" aria-label="Orbit Party 게임 페이지로 이동">
+        <img src="assets/home/orbit-hero-1080.webp"
+             srcset="assets/home/orbit-hero-1080.webp 1080w, assets/home/orbit-hero-1672.webp 1672w"
+             sizes="(max-width: 760px) 140vw, 60vw"
+             alt="행성을 던지며 달려오는 Orbit Party의 네 왕" width="1672" height="941" fetchpriority="high">
+      </a>
+      <svg class="hero__wave m-only" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C70 2 130 30 220 20S350 6 400 14V31H0Z"/></svg>
     </section>
 
     <!-- GAMES : 개발 게임 목록 (games.js 에서 데이터 수정) -->
-    <section id="games" class="section">
-      <div class="section__head">
-        <span class="section__index">01</span>
-        <h2 class="section__title">Games</h2>
-        <p class="section__count" id="games-count"></p>
+    <section id="games" class="section games">
+      <p class="eyebrow d-only">Projects</p>
+      <div class="games__head">
+        <h2 class="title"><span class="d-only">Our Games</span><span class="m-only">Our Games.<svg class="spark" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 14 3 4M13 16l7-11M16 22l11-3"/></svg></span></h2>
+        <span class="games__rule d-only"></span>
+        <p class="games__count d-only" id="games-count"></p>
+        <div class="filters m-only" id="games-filters" role="group" aria-label="게임 필터"></div>
       </div>
-      <div class="games" id="games-list"></div>
+      <div class="games__list" id="games-list"></div>
     </section>
 
-    <!-- PHILOSOPHY -->
-    <section id="philosophy" class="section">
-      <div class="section__head">
-        <span class="section__index">02</span>
-        <h2 class="section__title">Philosophy</h2>
+    <!-- PHILOSOPHY / STUDIO -->
+    <section id="philosophy" class="philo">
+      <div class="section philo__inner">
+        <div class="philo__head">
+          <p class="eyebrow"><span class="d-only">Philosophy</span><span class="m-only">Teome Studio</span></p>
+          <h2 class="title">
+            플레이어와 함께<br>만들어나가는<br><mark>작은 우주</mark>
+          </h2>
+        </div>
+        <div class="philo__body">
+          <p class="d-only">게임은 또 하나의 세계가 될 수 있습니다.<br>우리는 이야기와 플레이, 그리고 감정을 잇는<br>몰입감 있는 세계를 만들어갑니다.</p>
+          <p class="m-only">새로운 장르, 실험적인 플레이, 기억에 남는 이야기. Teome는 계속해서 다른 세계를 탐구합니다.</p>
+          <button class="btn btn--line d-only" id="philo-toggle" type="button" aria-expanded="false" aria-controls="pillars">Our Philosophy<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="philo__art">
+          <img src="assets/home/sketch.webp" alt="들판에 앉아 별을 보는 어린 왕들의 연필 스케치" width="1200" height="676" loading="lazy">
+          <svg class="philo__cat m-only" viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M2 1h2v1h4V1h2v3h4v1h1V2h1v5h-1v6h-2v-2H6v2H4v-3H2V8H1V3h1z" fill="#0b0b0b"/>
+            <path d="M3 3h6v1h1v2h4v4H5V8H2V4h1z" fill="#fff"/>
+            <path d="M3 5h1v1H3zM7 5h1v1H7zM5 6h1v1H5zM11 6h2v2h-2z" fill="#0b0b0b"/>
+          </svg>
+        </div>
+        <ul class="pillars" id="pillars">
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9h12c5 0 7 6 7 12 0 4-4 5-6 1l-1-2H10l-1 2c-2 4-6 3-6-1C3 15 5 9 10 9ZM11 12v5M8.5 14.5h5M20 13.5h.01M23 16h.01"/></svg><b>Diverse Genres</b><span>다양한 장르의 시도</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M13.5 4v9L6 25c-1 2 0 3 2 3h16c2 0 3-1 2-3l-7.5-12V4M10 20h12M15 24h.01"/></svg><b>Creative Experiments</b><span>새로운 플레이 경험</span></li>
+          <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="4"/><circle cx="6.5" cy="13" r="2.5"/><circle cx="25.5" cy="13" r="2.5"/><path d="M9 26c0-9 14-9 14 0ZM2 23c0-4 3-5 6-4M30 23c0-4-3-5-6-4"/></svg><b>Indie, Together</b><span>작은 팀의 큰 도전</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section section--contact">
-      <div class="section__head">
-        <span class="section__index">03</span>
-        <h2 class="section__title">Contact</h2>
-      </div>
-      <p class="contact__lead">함께 만들거나, 이야기 나누고 싶다면.</p>
-      <a class="contact__mail" href="mailto:contact@teomestudio.com">contact@teomestudio.com</a>
+    <section id="contact" class="section contact">
+      <p>함께 만들거나, 이야기 나누고 싶다면.</p>
+      <a href="mailto:contact@teomestudio.com">contact@teomestudio.com</a>
     </section>
   </main>
 
+  <svg class="hills m-only" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#dcdcdc" d="M0 34C40 8 80 12 120 34S230 40 270 24s90-14 130 0V54H0Z"/>
+    <path fill="#8d8d8d" d="M0 42c50-14 90-6 140 0s110-2 150-10 80 0 110 4V54H0Z"/>
+    <path fill="#0b0b0b" d="M0 48c60-10 120 2 190-2s130-10 210-2V55H0ZM282 45c-3-8 0-12 1-17l3 3h4l3-3c1 6 4 10 1 17ZM299 45c-2-6 0-9 1-13l2 2h3l2-2c1 5 3 8 1 13Z"/>
+  </svg>
   <footer class="footer">
-    <img src="assets/logo-white.png" alt="" width="484" height="100" class="footer__logo">
-    <span>© <span id="year">2026</span> Teome Studio</span>
+    <a class="wordmark" href="#top" aria-label="맨 위로">TEOME<i class="d-only">.</i></a>
+    <nav class="footer__links" aria-label="하단 메뉴">
+      <a href="#games">Games</a>
+      <a href="#philosophy"><span class="d-only">Philosophy</span><span class="m-only">Studio</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="footer__end">
+      <div class="socials" id="socials"></div>
+      <span class="footer__copy">© <span id="year">2026</span> Teome Studio. All rights reserved.</span>
+    </div>
   </footer>
 
-  <script src="games.js"></script>
-  <script src="main.js"></script>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="games.js?v=2"></script>
+  <script src="home.js?v=1"></script>
 </body>
 </html>

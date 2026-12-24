@@ -10,9 +10,9 @@
  *  status    : "released" | "development" | "upcoming"
  *  platforms : ["PC", "Mobile", ...]
  *  cover     : 커버 이미지 경로 (예: "assets/games/mygame.jpg"), 없으면 비워두기
+ *  focus     : (선택) 커버를 자를 때 기준 위치 (예: "50% 60%")
  *  url       : 커버(배너)·제목 클릭 시 이동할 주소, 없으면 비워두기
  *              (http로 시작하면 새 탭, "orbitparty/" 같은 사이트 내부 경로는 같은 탭)
- *  links     : [{ label: "Steam", url: "https://..." }, ...]
  */
 window.TEOME_GAMES = [
   {
@@ -23,8 +23,8 @@ window.TEOME_GAMES = [
     status: "development",
     platforms: ["PC"],
     cover: "assets/games/illova.webp",
-    url: "https://illova.app",
-    links: []
+    focus: "36% 50%",
+    url: "https://illova.app"
   },
   {
     title: "Orbit Party",
@@ -33,9 +33,9 @@ window.TEOME_GAMES = [
     year: "TBA",
     status: "development",
     platforms: ["PC"],
-    cover: "assets/games/orbitparty.webp",
-    url: "orbitparty/",
-    links: []
+    cover: "assets/home/orbit-cover.webp",
+    focus: "87% 50%",
+    url: "orbitparty/"
   },
   {
     title: "Project 02",
@@ -44,7 +44,18 @@ window.TEOME_GAMES = [
     year: "TBA",
     status: "upcoming",
     platforms: [],
-    cover: "",
-    links: []
+    cover: ""
   }
+];
+
+/*
+ * 하단 소셜 아이콘 — url 이 비어 있으면 표시되지 않습니다.
+ * icon : "mail" | "youtube" | "x" | "instagram" | "discord"
+ */
+window.TEOME_SOCIALS = [
+  { icon: "youtube",   label: "YouTube",   url: "" },
+  { icon: "x",         label: "X",         url: "" },
+  { icon: "instagram", label: "Instagram", url: "" },
+  { icon: "discord",   label: "Discord",   url: "" },
+  { icon: "mail",      label: "이메일",    url: "mailto:contact@teomestudio.com" }
 ];

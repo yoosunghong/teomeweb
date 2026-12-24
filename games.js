@@ -17,17 +17,6 @@
  */
 window.TEOME_GAMES = [
   {
-    title: "illova",
-    tagline: "네 명의 어린 왕들과 만들어 나가는 은하 이야기",
-    genre: "TBA",
-    year: "2026",
-    status: "development",
-    platforms: ["PC"],
-    cover: "assets/games/illova.webp",
-    focus: "36% 50%",
-    url: "https://illova.app"
-  },
-  {
     title: "Orbit Party",
     tagline: "행성을 키워라, 그리고 던져라! — 최대 8인 파티 서바이벌",
     genre: "Party Brawler",
@@ -37,6 +26,17 @@ window.TEOME_GAMES = [
     cover: "assets/home/orbit-card.webp",
     coverMobile: "assets/home/orbit-card-mobile.webp",
     url: "orbitparty/"
+  },
+  {
+    title: "illova",
+    tagline: "네 명의 어린 왕들과 만들어 나가는 은하 이야기",
+    genre: "TBA",
+    year: "2026",
+    status: "development",
+    platforms: ["PC"],
+    cover: "assets/games/illova.webp",
+    focus: "36% 50%",
+    url: "https://illova.app"
   },
   {
     title: "Project 02",

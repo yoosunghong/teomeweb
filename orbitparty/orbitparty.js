@@ -69,7 +69,7 @@
   const featColor = { grow: "#FFD25E", mix: "#7FD8F5", blast: "#FF8FAB", mind: "#8EEFA2" };
   const renderFeatures = () => $("op-features").innerHTML = (D.features || []).map((f) => `
     <article class="feature" style="--c:${featColor[f.key] || "#FFD25E"}">
-      <figure class="feature__media">${pic(f.image, localized(f.alt), "(min-width: 900px) 58vw, 100vw")}
+      <figure class="feature__media">${pic(fileName(f.image), localized(f.alt), "(min-width: 900px) 58vw, 100vw")}
         <span class="feature__tag">${esc(localized(f.title))}</span></figure>
       <div>
         <h3 class="feature__title">${esc(localized(f.caption))}</h3>
@@ -773,8 +773,8 @@
   const shot = (name, sizes, alt, w = [640, 1280]) =>
     `<img src="${IMG}${name}-${w[0]}.webp" srcset="${w.map((n) => `${IMG}${name}-${n}.webp ${n}w`).join(", ")}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" width="640" height="360">`;
   const renderArenas = () => $("op-arenas").innerHTML = (D.arenas || []).map((a) => `
-    <article class="arena">
-      <div class="arena__art">${shot(a.image, "(min-width: 960px) 30vw, 90vw", message("arenaView", { name: localized(a.name) }))}
+    <article class="arena${a.wide ? " arena--wide" : ""}">
+      <div class="arena__art">${shot(a.image, a.wide ? "(min-width: 960px) 60vw, 90vw" : "(min-width: 960px) 30vw, 90vw", message("arenaView", { name: localized(a.name) }))}
         ${a.note ? `<span class="arena__badge">${esc(localized(a.note))}</span>` : ""}</div>
       <div class="arena__body">
         ${lang === "ko" ? `<span class="arena__en" lang="en">${esc(a.name.en)}</span>` : ""}

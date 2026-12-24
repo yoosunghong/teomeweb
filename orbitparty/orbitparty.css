@@ -307,6 +307,7 @@ html[lang="en"] .logo__ko { display: none; }
 .arenas { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 @media (min-width: 960px) { .arenas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .arena { overflow: hidden; border-radius: 22px; background: var(--violet); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .1); }
+@media (min-width: 960px) { .arena--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; } }
 .arena__art { position: relative; aspect-ratio: 16 / 9; background: #150F38; }
 .arena__art svg, .arena__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .arena__badge { position: absolute; top: 12px; left: 12px; padding: 6px 12px; border-radius: 10px; background: var(--gold); color: var(--ink); font: 400 15px/1 var(--kr); box-shadow: 0 3px 0 var(--gold-d); }

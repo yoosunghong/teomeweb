@@ -40,7 +40,7 @@ a { color: inherit; text-decoration: none; }
   -webkit-backdrop-filter: blur(10px);
   border-bottom-color: var(--line);
 }
-.nav__logo img { height: 18px; width: auto; opacity: 0; transition: opacity .4s ease; }
+.nav__logo img { display: block; height: 54px; margin: -18px 0; width: auto; opacity: 0; transition: opacity .4s ease; }
 .nav--solid .nav__logo img { opacity: 1; }
 .nav__links { display: flex; gap: clamp(18px, 3vw, 40px); }
 .nav__links a {
@@ -172,7 +172,7 @@ a { color: inherit; text-decoration: none; }
   border-top: 1px solid var(--line);
   font-size: 12px; letter-spacing: .15em; color: var(--muted);
 }
-.footer__logo { height: 14px; width: auto; opacity: .7; }
+.footer__logo { height: 64px; width: auto; opacity: .8; }
 
 /* ── Reveal ──────────────────────────── */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }

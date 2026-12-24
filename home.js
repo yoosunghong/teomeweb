@@ -6,8 +6,10 @@
   };
 
   var ICONS = {
+    threads: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 8C19 4 16.3 2 12 2 6 2 3 5.8 3 12s3 10 9 10c4.8 0 8-2.4 8-6 0-3.2-3.3-5.2-8-5.2-2.7 0-4.4 1.3-4.4 3.3 0 1.8 1.6 3 3.6 3 3.1 0 4.4-2.3 4.4-5.9 0-3-1.4-4.7-4-4.7-1.5 0-2.7.6-3.5 1.7"/>',
+    tiktok: '<path d="M13 2h3.5A5.5 5.5 0 0 0 22 7.5V11a9 9 0 0 1-5.5-1.9V16A6.5 6.5 0 1 1 11 9.58v3.6A3 3 0 1 0 13 16Z"/>',
     mail: '<path d="M3 5h18a1 1 0 0 1 1 1v.5l-10 6.5L2 6.5V6a1 1 0 0 1 1-1Zm-1 4 10 6.3L22 9v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/>',
-    youtube: '<path d="M4 5h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm6 3.5v7l6-3.5Z"/>',
+    youtube: '<path fill-rule="evenodd" d="M4 5h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm6 3.5v7l6-3.5Z"/>',
     x: '<path d="M2 3h6.3l4.3 6L18 3h3l-7 8 8 10h-6.3l-4.9-6.5L5 21H2l7.5-8.5Zm4 1.8L17 19.2h1.8L8 4.8Z"/>',
     instagram: '<path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>',
     discord: '<path fill-rule="evenodd" d="M8.5 4 5 5.2C2.5 9 1.6 13 2 17.5A15 15 0 0 0 7 20l1.2-2c2.5.7 5.1.7 7.6 0L17 20a15 15 0 0 0 5-2.5c.5-5-.7-9-3-12.3L15.5 4l-.7 1.4a14 14 0 0 0-5.6 0ZM8.7 10a1.8 2 0 1 1 0 4 1.8 2 0 0 1 0-4Zm6.6 0a1.8 2 0 1 1 0 4 1.8 2 0 0 1 0-4Z"/>'
@@ -116,9 +118,8 @@
     });
   }
 
-  function renderSocials() {
-    var box = document.getElementById("socials");
-    (window.TEOME_SOCIALS || []).forEach(function (s) {
+  function renderSocials(box, socials) {
+    (socials || []).forEach(function (s) {
       if (!s.url || !ICONS[s.icon]) return;
       var a = el("a");
       linkTo(a, s.url);
@@ -155,7 +156,8 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
   renderGames();
-  renderSocials();
+  renderSocials(document.getElementById("hero-socials"), window.TEOME_HERO_SOCIALS);
+  renderSocials(document.getElementById("socials"), window.TEOME_SOCIALS);
   philosophyToggle();
   navState();
 })();

@@ -86,6 +86,8 @@ a.game__card:hover img { transform: scale(1.04); }
 .socials a { transition: opacity .2s; }
 .socials a:hover { opacity: .6; }
 .socials svg { width: 24px; height: 24px; }
+.hero__socials { width: fit-content; gap: 2px; margin: 12px 0 0 -10px; }
+.hero__socials a { display: grid; place-items: center; width: 44px; height: 44px; pointer-events: auto; }
 
 /* ═══════════ 데스크톱 ═══════════ */
 @media (min-width: 761px) {

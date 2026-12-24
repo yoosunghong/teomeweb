@@ -49,10 +49,15 @@ window.TEOME_GAMES = [
   }
 ];
 
-/*
- * 하단 소셜 아이콘 — url 이 비어 있으면 표시되지 않습니다.
- * icon : "mail" | "youtube" | "x" | "instagram" | "discord"
- */
+// 상단 소셜 아이콘
+window.TEOME_HERO_SOCIALS = [
+  { icon: "youtube",   label: "YouTube",   url: "https://www.youtube.com/@TEOMEStudio" },
+  { icon: "instagram", label: "Instagram", url: "https://www.instagram.com/teomestudio/" },
+  { icon: "threads",   label: "Threads",   url: "https://www.threads.com/@teomestudio?hl=ko" },
+  { icon: "tiktok",    label: "TikTok",    url: "https://www.tiktok.com/@teomestudio" }
+];
+
+// 하단 소셜 아이콘 — url 이 비어 있으면 표시되지 않습니다.
 window.TEOME_SOCIALS = [
   { icon: "youtube",   label: "YouTube",   url: "" },
   { icon: "x",         label: "X",         url: "" },

@@ -180,14 +180,40 @@ window.ORBIT_PARTY = (() => {
       ]
     },
 
-    // image 는 문자열 하나, 또는 언어별 copy("한국어판", "영어판") 파일 이름
+    // 인게임 앨범 · 스크린샷 탭. image 는 문자열 하나, 또는 언어별 copy("한국어판", "영어판") 파일 이름
     gallery: [
-      { image: "ui-lobby", alt: copy("ORBIT PARTY 메인 화면. 원형 무대 위의 바닐과 방 만들기·방 찾기·꾸미기·튜토리얼 메뉴", "The ORBIT PARTY main menu, with Vanil on a round stage beside the Create Room, Find Room, Customize, and Tutorial buttons"), caption: copy("메인 화면: 방을 만들거나 찾아서 바로 출발", "Main menu: create or find a room and jump right in.") },
-      { image: "ui-rooms", alt: copy("모드·맵·인원 필터와 방 다섯 개가 보이는 방 목록 화면", "The room browser, with mode, map, and player-count filters and five open rooms"), caption: copy("방 목록: 모드·맵·인원으로 골라 참가", "Room browser: filter by mode, map, and player count.") },
-      { image: "ui-waiting", alt: copy("원형 무대에 네 명이 모인 팀전 대기실 화면", "A team battle waiting room with four players gathered on a round stage"), caption: copy("대기실: 팀을 나누고 모이면 바로 시작", "Waiting room: pick teams and start when everyone’s in.") },
-      { image: "play-start", alt: copy("눈 내리는 리틀 오빗에 START! 문구가 뜨며 산타 모자를 쓴 6인 난투가 시작되는 장면", "START! flashes over Snowy Little Orbit as a six-player brawl in Santa hats begins"), caption: copy("START! 눈 내리는 리틀 오빗에서 시작되는 6인 난투", "START! A six-player brawl begins on Snowy Little Orbit.") },
-      { image: "play-blast", alt: copy("눈밭에서 행성이 폭발하며 상대가 하늘로 튕겨 날아가는 장면", "A planet explodes on the snow and sends a rival flying into the sky"), caption: captions.blast },
-      { image: copy("play-volley", "play-volley-en"), alt: copy("라군 코트의 네트 위로 행성이 떠 있는 행성 배구 장면", "A planet hangs above the net on Lagoon Court in Planet Volleyball"), caption: copy("행성 배구: 7점을 먼저 따면 승리", "Planet Volleyball: first to 7 points wins.") }
+      { image: "play-start", alt: copy("눈 내리는 리틀 오빗에 START! 문구가 뜨며 산타 모자를 쓴 6인 난투가 시작되는 장면", "START! flashes over Snowy Little Orbit as a six-player brawl in Santa hats begins"),
+        title: copy("START! 6인 난투", "START! Six-player brawl"), text: copy("눈 내리는 리틀 오빗에서 경기가 시작되는 순간. 시작 신호와 함께 흩어진 선물상자를 먼저 모아야 해요.", "A match kicks off on Snowy Little Orbit. Race to the scattered gift boxes as soon as the signal sounds.") },
+      { image: copy("play-grow", "play-grow-en"), alt: copy("눈 내리는 리틀 오빗에서 산타 모자를 쓴 캐릭터가 몸보다 몇 배 큰 눈덩이 행성을 머리 위에 든 장면", "A player holds a Mass Stage 3 planet several times their size on The Little Orbit"),
+        title: copy("행성 키우기", "Growing a planet"), text: copy("물질을 모을수록 머리 위 행성이 몸보다 몇 배나 커져요. 커진 만큼 무거워져 움직임은 느려집니다.", "The more matter you collect, the bigger the planet over your head. The extra weight slows you down.") },
+      { image: "play-mix", alt: copy("용암이 갈라진 행성에 불타라·자석 특성이 붙는 순간의 플레이 화면", "A lava-cracked planet gains the Burn and Magnet traits"),
+        title: copy("특성 획득", "Gaining traits"), text: copy("모은 물질에 따라 행성의 겉모습이 바뀌고 특성이 붙어요. 용암이 갈라진 행성에 불타라와 자석이 붙은 장면입니다.", "Matter changes how your planet looks and what it can do. This lava-cracked planet just gained Burn and Magnet.") },
+      { image: "play-blast", alt: copy("눈밭에서 행성이 폭발하며 상대가 하늘로 튕겨 날아가는 장면", "A planet explodes on the snow and sends a rival flying into the sky"),
+        title: copy("직격과 폭발", "Direct hit"), text: copy("던진 행성이 터지면 주변 상대가 넉백으로 날아가요. 가장자리에 있던 상대라면 그대로 링아웃!", "A thrown planet explodes and knocks back everyone nearby. Rivals near the edge can fly right out of the arena!") },
+      { image: "play-mind", alt: copy("고리를 두른 상대의 행성이 경고 표시와 함께 바로 앞까지 날아온 장면", "An opponent’s ringed planet closes in with a warning marker"),
+        title: copy("피할까, 맞받아칠까", "Dodge or throw back?"), text: copy("고리를 두른 상대의 행성이 코앞까지 날아온 순간. 행성을 든 채 맞으면 성장과 특성의 절반을 잃어요.", "A rival’s ringed planet is closing in. Get hit while holding yours and you lose half its growth and traits.") },
+      { image: copy("play-volley", "play-volley-en"), alt: copy("라군 코트의 네트 위로 행성이 떠 있는 행성 배구 장면", "A planet hangs above the net on Lagoon Court in Planet Volleyball"),
+        title: copy("행성 배구", "Planet Volleyball"), text: copy("라군 코트에서 행성 하나로 겨루는 팀 배구. 점프해서 닿으면 스매시, 7점을 먼저 따면 승리합니다.", "Team volleyball with a single planet on Lagoon Court. Jump into it to spike it. First to 7 points wins.") },
+      { image: copy("coop-factory", "coop-factory-en"), alt: copy("워커 섬멸 92%를 달성한 생산공장에서 동료가 행성을 들고 바닐 옆에 선 장면", "Walker robots close in on the player on the factory floor"),
+        title: copy("협동전 1: 생산공장", "Co-op 1: Factory"), text: copy("순찰 드론과 워커 로봇이 지키는 생산 라인. 동료와 함께 워커를 모두 쓰러뜨리면 다음 방으로 갈 수 있어요.", "Patrol drones and Walker robots guard the production line. Defeat every Walker with your team to move on.") },
+      { image: "coop-charge", alt: copy("충전 중인 중앙 에너지 구체 앞에서 동료들이 로봇의 공격을 막는 장면", "Teammates hold off robots in front of the charging energy orb"),
+        title: copy("협동전 2: 에너지 충전실", "Co-op 2: Charging Room"), text: copy("중앙의 에너지 구체가 100% 충전될 때까지 몰려오는 로봇을 막아 내세요.", "Hold off waves of robots until the central energy orb charges to 100%.") },
+      { image: copy("coop-titan", "coop-titan-en"), alt: copy("격납고에서 방어막에 싸인 타이탄 A가 기동을 알리고 바닐이 맞서는 장면", "Titan A launches its spinning fists while the player faces it in the hangar"),
+        title: copy("협동전 3: 타이탄 A", "Co-op 3: Titan A"), text: copy("격납고에서 기다리는 챕터 1의 보스. 방어막에 싸인 파괴병기와 3페이즈에 걸쳐 싸웁니다.", "The Chapter 1 boss waits in the hangar. Take on the shielded superweapon across three phases.") },
+      { image: "ui-lobby", alt: copy("ORBIT PARTY 메인 화면. 원형 무대 위의 바닐과 방 만들기·방 찾기·꾸미기·튜토리얼 메뉴", "The ORBIT PARTY main menu, with Vanil on a round stage beside the Create Room, Find Room, Customize, and Tutorial buttons"),
+        title: copy("메인 화면", "Main menu"), text: copy("무대 위의 내 캐릭터를 보며 방 만들기, 방 찾기, 꾸미기, 튜토리얼로 바로 이동해요.", "See your character on stage and jump into Create Room, Find Room, Customize, or the Tutorial.") },
+      { image: "ui-rooms", alt: copy("모드·맵·인원 필터와 방 다섯 개가 보이는 방 목록 화면", "The room browser, with mode, map, and player-count filters and five open rooms"),
+        title: copy("방 목록", "Room browser"), text: copy("모드, 맵, 인원으로 걸러 원하는 방을 찾고 참가할 수 있어요.", "Filter by mode, map, and player count to find a room to join.") },
+      { image: "ui-waiting", alt: copy("원형 무대에 네 명이 모인 팀전 대기실 화면", "A team battle waiting room with four players gathered on a round stage"),
+        title: copy("대기실", "Waiting room"), text: copy("참가자들이 원형 무대에 모여 팀을 나누고 경기를 준비해요.", "Players gather on a round stage to pick teams and get ready.") }
+    ],
+
+    // 인게임 앨범 · 영상 탭. video 는 mp4 파일 이름, poster 는 이미지 이름, length 는 재생 시간
+    clips: [
+      { video: "play-snow-1080", poster: "play-start", length: "0:30", title: copy("눈 내리는 리틀 오빗", "Snowy Little Orbit"),
+        text: copy("크리스마스 이벤트 맵에서 벌어지는 6인 난투. 산타 모자를 쓰고 선물상자를 모아 눈덩이를 키운 뒤, 상대를 경기장 밖으로 날려 버려요.", "A six-player brawl on the Christmas event map. Don a Santa hat, collect gift boxes to grow a snowball, and blast rivals out of the arena.") },
+      { video: "play-orbit-1080", poster: "play-mix", length: "0:17", title: copy("리틀 오빗과 거대 행성 필살기", "The Little Orbit and the giant planet finisher"),
+        text: copy("연습 모드에서 물질을 모아 특성을 붙이고 행성을 던지는 과정을 담았어요. 마지막에는 거대 행성 필살기 컷신이 나옵니다.", "Training-mode footage of collecting matter, gaining traits, and throwing planets, ending with the giant planet finisher cutscene.") }
     ],
 
     controls: [

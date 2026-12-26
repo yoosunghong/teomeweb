@@ -774,7 +774,7 @@
     `<img src="${IMG}${name}-${w[0]}.webp" srcset="${w.map((n) => `${IMG}${name}-${n}.webp ${n}w`).join(", ")}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" width="640" height="360">`;
   const renderArenas = () => $("op-arenas").innerHTML = (D.arenas || []).map((a) => `
     <article class="arena${a.wide ? " arena--wide" : ""}">
-      <div class="arena__art">${shot(a.image, a.wide ? "(min-width: 960px) 60vw, 90vw" : "(min-width: 960px) 30vw, 90vw", message("arenaView", { name: localized(a.name) }))}
+      <div class="arena__art">${shot(a.image, a.wide ? "(min-width: 960px) 60vw, 90vw" : "(min-width: 960px) 30vw, 90vw", message("arenaView", { name: localized(a.name) }), a.wide ? [640, 1280, 1920] : undefined)}
         ${a.note ? `<span class="arena__badge">${esc(localized(a.note))}</span>` : ""}</div>
       <div class="arena__body">
         ${lang === "ko" ? `<span class="arena__en" lang="en">${esc(a.name.en)}</span>` : ""}
@@ -814,8 +814,9 @@
   let cur = 0, opener = null;
   const renderGallery = () => $("op-gallery").innerHTML = G.map((g, i) => `
     <li class="shot">
-      <button type="button" class="shot__btn" data-i="${i}" aria-label="${esc(message("viewScreenshot", { index: i + 1, caption: localized(g.caption) }))}">${pic(fileName(g.image), localized(g.alt), "(min-width: 900px) 40vw, 85vw")}</button>
-      <p class="shot__cap">${esc(localized(g.caption))}</p>
+      <button type="button" class="shot__btn" data-i="${i}" aria-label="${esc(message("viewScreenshot", { index: i + 1, caption: localized(g.title) }))}">${pic(fileName(g.image), localized(g.alt), "(min-width: 900px) 30vw, 85vw")}</button>
+      <h3 class="shot__title">${esc(localized(g.title))}</h3>
+      <p class="shot__cap">${esc(localized(g.text))}</p>
     </li>`).join("");
   const show = (i) => {
     cur = (i + G.length) % G.length;
@@ -824,7 +825,7 @@
     lbImg.srcset = `${IMG}${name}-1280.webp 1280w, ${IMG}${name}-1920.webp 1920w`;
     lbImg.sizes = "100vw";
     lbImg.alt = localized(g.alt);
-    lbCap.textContent = `${cur + 1} / ${G.length} · ${localized(g.caption)}`;
+    lbCap.innerHTML = `<strong>${cur + 1} / ${G.length} · ${esc(localized(g.title))}</strong><span>${esc(localized(g.text))}</span>`;
   };
   const closeLb = () => { lb.hidden = true; document.body.classList.remove("op-lock"); $("op-gallery").querySelector(`[data-i="${opener}"]`)?.focus(); };
   $("op-gallery").addEventListener("click", (e) => {
@@ -857,21 +858,44 @@
     sx = null;
   });
 
-  /* ── Trailer tabs ──────────────────────── */
-  const tabs = [...document.querySelectorAll(".tab")];
-  const selectTab = (tab) => tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", on ? "true" : "false");
-    t.tabIndex = on ? 0 : -1;
-    const panel = $(t.getAttribute("aria-controls"));
-    panel.hidden = !on;
-    if (!on) { const v = panel.querySelector("video"); if (v) v.pause(); }
+  /* ── Album videos ──────────────────────── */
+  const clips = D.clips || [];
+  // 언어를 바꿔도 재생이 끊기지 않도록 video 는 한 번만 만들고 글자만 갱신
+  $("op-clips").innerHTML = clips.map((c) => `
+    <li class="clip">
+      <video controls preload="none" playsinline width="1920" height="1080" poster="${IMG}${c.poster}-1280.webp">
+        <source src="${IMG}${c.video}.mp4" type="video/mp4">
+      </video>
+      <div class="clip__head"><h3 class="shot__title"></h3><span class="clip__time">${esc(c.length)}</span></div>
+      <p class="shot__cap"></p>
+    </li>`).join("");
+  const renderClips = () => [...$("op-clips").children].forEach((li, i) => {
+    const title = localized(clips[i].title);
+    li.querySelector("video").setAttribute("aria-label", message("clipLabel", { title }));
+    li.querySelector(".shot__title").textContent = title;
+    li.querySelector(".shot__cap").textContent = localized(clips[i].text);
   });
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => selectTab(t));
-    t.addEventListener("keydown", (e) => {
-      const n = e.key === "ArrowRight" ? tabs[(i + 1) % tabs.length] : e.key === "ArrowLeft" ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
-      if (n) { e.preventDefault(); selectTab(n); n.focus(); }
+  // 한 번에 영상 하나만 재생
+  const videos = [...document.querySelectorAll("main video")];
+  videos.forEach((v) => v.addEventListener("play", () => videos.forEach((o) => { if (o !== v) o.pause(); })));
+
+  /* ── Tabs (트레일러 · 앨범) ────────────── */
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = [...list.querySelectorAll(".tab")];
+    const selectTab = (tab) => tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      const panel = $(t.getAttribute("aria-controls"));
+      panel.hidden = !on;
+      if (!on) panel.querySelectorAll("video").forEach((v) => v.pause());
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => selectTab(t));
+      t.addEventListener("keydown", (e) => {
+        const n = e.key === "ArrowRight" ? tabs[(i + 1) % tabs.length] : e.key === "ArrowLeft" ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
+        if (n) { e.preventDefault(); selectTab(n); n.focus(); }
+      });
     });
   });
 
@@ -983,6 +1007,7 @@
     renderExpedition();
     renderControls();
     renderGallery();
+    renderClips();
     if (!lb.hidden) show(cur);
     renderWishlist();
   };

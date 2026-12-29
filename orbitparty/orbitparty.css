@@ -268,18 +268,6 @@ html[lang="en"] .logo__ko { display: none; }
 .matter li strong { font: 400 17px/1.2 var(--kr); color: var(--m); }
 .matter li span { font-size: 14px; line-height: 1.5; color: var(--sub); }
 
-/* ── Kings (character select) ────────── */
-.kings { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
-.king { position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: 26px; background: var(--night); color: var(--on-dark); box-shadow: 0 0 0 3px var(--ink), 6px 6px 0 var(--ink); }
-.king__art { position: relative; aspect-ratio: 1 / 1; display: grid; place-items: center; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--k) 70%, #fff) 0%, var(--k) 45%, color-mix(in srgb, var(--k) 55%, var(--night)) 100%); }
-.king__art img { width: 64%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--ink); }
-.king__art svg { width: 70%; height: auto; }
-.king__lock { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(20, 14, 51, .75); font-size: 13px; color: #fff; white-space: nowrap; }
-.king__body { padding: 18px 20px 22px; }
-.king__name { margin: 0; display: flex; align-items: baseline; gap: 10px; font: 400 30px/1 var(--kr); color: var(--k); }
-.king__name span { font: 400 16px/1 var(--disp); color: var(--sub); }
-.king__desc { margin: 10px 0 0; font-size: 15px; color: var(--on-dark); }
-
 /* ── Modes / rules / volley ──────────── */
 .modes { margin-top: clamp(28px, 4vw, 44px); display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 @media (min-width: 1100px) { .modes { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
@@ -458,13 +446,7 @@ html[lang="en"] .logo__ko { display: none; }
   .volley .mode svg { grid-row: auto; width: 56px; height: 56px; }
   .op .nav__links { gap: 14px; }
   /* 폰에서는 카드를 2열로 묶어 스크롤 길이를 줄임 */
-  .kings, .modes, .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .king { border-radius: 20px; box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 var(--ink); }
-  .king__body { padding: 12px 14px 16px; }
-  .king__name { font-size: 22px; flex-wrap: wrap; gap: 2px 8px; }
-  .king__name span { font-size: 13px; }
-  .king__desc { font-size: 14px; margin-top: 6px; }
-  .king__lock { font-size: 12px; bottom: 8px; padding: 4px 9px; }
+  .modes, .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .mode { padding: 16px 14px; border-radius: 18px; }
   .mode svg { width: 44px; height: 44px; }
   .mode__name { font-size: 22px; }

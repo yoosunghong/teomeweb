@@ -718,7 +718,7 @@
     stage.classList.add("is-firing");
     fx.play({
       from: { x: ox + 200 * s, y: oy + 206 * s, r: radiusOf(me) * s }, me, rival, mySprite, rivalSprite, stats,
-      rivalName: localized((D.characters || [])[2]?.name || { ko: "베리", en: "Berry" }), done: finish
+      rivalName: localized({ ko: "베리", en: "Berry" }), done: finish
     });
   });
   $("lab-reset").addEventListener("click", () => { if (fx.busy()) return; closeResult(); lab = start(); renderLab(); });
@@ -727,21 +727,6 @@
     <article class="matter" style="--m:${m.color}">
       <div class="matter__head"><span class="matter-btn__gem" aria-hidden="true"></span><h4 class="matter__name">${esc(localized(m.name))}</h4></div>
       <ul>${m.traits.map((t) => `<li><strong>${esc(localized(t.name))}</strong><span>${esc(localized(t.text))}</span></li>`).join("")}</ul>
-    </article>`).join("");
-
-  /* ── Kings ─────────────────────────────── */
-  const silhouette = (c) => `<svg viewBox="0 0 120 120" aria-hidden="true">
-      <path d="M34 34 l8 -20 10 14 8 -18 8 18 10 -14 8 20z" fill="${mixHex(c, "#1B1442", 0.55)}"/>
-      <circle cx="60" cy="62" r="32" fill="${mixHex(c, "#1B1442", 0.55)}"/>
-      <rect x="40" y="88" width="40" height="30" rx="14" fill="${mixHex(c, "#1B1442", 0.55)}"/>
-      <text x="60" y="76" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="40" fill="#fff" opacity=".9">?</text></svg>`;
-  const renderKings = () => $("op-kings").innerHTML = (D.characters || []).map((c) => `
-    <article class="king" style="--k:${c.accent}">
-      <div class="king__art">${c.image ? `<img src="${esc(c.image)}" alt="${esc(localized(c.alt || c.name))}" width="156" height="156" loading="lazy">` : `${silhouette(c.accent)}<span class="king__lock">${esc(message("portraitPending"))}</span>`}</div>
-      <div class="king__body">
-        <h3 class="king__name">${esc(localized(c.name))}${lang === "ko" ? `<span lang="en">${esc(c.name.en)}</span>` : ""}</h3>
-        <p class="king__desc">${esc(localized(c.desc))}</p>
-      </div>
     </article>`).join("");
 
   /* ── Modes ─────────────────────────────── */
@@ -1001,7 +986,6 @@
     renderResult();
     $("lab-pops").replaceChildren();
     renderMatters();
-    renderKings();
     renderModes();
     renderArenas();
     renderExpedition();

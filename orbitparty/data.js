@@ -111,14 +111,6 @@ window.ORBIT_PARTY = (() => {
       }
     ],
 
-    // image 가 비어 있으면 자리표시가 나옵니다. 초상은 캐릭터 원화에서 얼굴 부분을 자른 그림입니다.
-    characters: [
-      { name: copy("바닐", "Vanil"), desc: copy("무심하고 서툴지만 따뜻한 왕", "An aloof, awkward king with a warm heart."), accent: "#FFD98A", image: "../assets/games/orbitparty/king-vanil-face.webp", alt: copy("연한 금발에 졸린 듯한 갈색 눈의 바닐 초상", "Portrait of Vanil, with pale blond hair and sleepy brown eyes") },
-      { name: copy("소다", "Soda"), desc: copy("밝고 직설적인 왕", "A cheerful, outspoken king."), accent: "#7FDCF0", image: "../assets/games/orbitparty/king-soda-face.webp", alt: copy("연보라 단발에 파란 눈으로 활짝 웃는 소다 초상", "Portrait of Soda, with a pale lavender bob, blue eyes, and a big smile") },
-      { name: copy("베리", "Berry"), desc: copy("까칠하고 승부욕이 강한 왕", "A prickly and fiercely competitive king."), accent: "#FF8FAB", image: "../assets/games/orbitparty/king-berry-face.webp", alt: copy("주황빛 긴 머리에 새침한 눈의 베리 초상", "Portrait of Berry, with long orange hair and a sharp look") },
-      { name: copy("초", "Cho"), desc: copy("능청스럽지만 침착한 왕", "A sly, even-tempered king."), accent: "#C89B76", image: "../assets/games/orbitparty/king-cho-face.webp", alt: copy("갈색 웨이브 머리에 미소 짓는 초 초상", "Portrait of Cho, with wavy brown hair and a sly smile") }
-    ],
-
     modes: [
       { icon: "ffa", name: copy("개인전", "Free for All"), text: copy("모두가 적. 최후의 1인이 승리합니다.", "Everyone’s a target. The last player standing wins.") },
       { icon: "team", name: copy("팀전", "Team Battle"), text: copy("레드 vs 블루. 상대 팀을 모두 탈락시키면 승리.", "Red vs. blue. Eliminate the entire opposing team to win.") },
